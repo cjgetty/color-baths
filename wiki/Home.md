@@ -37,3 +37,16 @@ The paper names come from Fujifilm. The tonal choices above describe our rendere
 **Compare proofs** holds the composition steady. Light travel compares 0, 35, and 85. Paper stock compares all five surfaces. Exposure series compares 50, 100, and 150. Selecting a thumbnail applies that setting to the main print.
 
 **Export print · PNG** renders the current sheet at 2400 × 3000 pixels, or the landscape equivalent. At 8 × 10 inches that gives me 300 pixels per inch.
+
+## How a print develops
+
+1. **Draw the recipe.** The seed starts a repeatable sequence of numbers. Those numbers choose each gesture’s position, direction, width, length, and strength. Some seeds leave a single gesture on the page.
+2. **Shape the light.** At each point on the paper, the renderer asks how much light each gesture contributes. A veil sweeps across one side of an edge, a bloom gathers around a center, and a ribbon forms a band. A bending centerline and gradual falloff give them fluid contours.
+3. **Move the first gesture.** The light follows a field of directions across the sheet. Each sampled position gets a fraction of the allotted exposure. Closely spaced samples at the slow end can make a dense pool; farther apart they can leave a tail.
+4. **Build dye density.** Each gesture contributes cyan, magenta, and yellow in proportions chosen by the color family. At an overlap the contributions add. Cyan absorbs red, magenta absorbs green, and yellow absorbs blue. Two bright passages can meet in a deep shadow.
+5. **Develop the sheet.** Exposure scales the dose, filtration adjusts color balance, and paper response controls how the dyes gain density. The stock turns these densities into visible red, green, and blue values. The unexposed margin shows the paper base.
+6. **Resolve the surface.** Seeded variation supplies fine grain and texture. Proofs, preview, and export sample the same composition in paper coordinates. The larger export resolves finer detail.
+
+**One experiment I can repeat.** Bookmark a print. Select Still and raise Diffusion. Watch how both sides of a band soften. Reopen the bookmark and select Long travel. Look for a directional tail. These two prints let me distinguish a soft edge from a moving exposure.
+
+The recipe and exposure math live in [print.js](../print.js). The controls, proof strips, bookmarks, and export live in [studio.js](../studio.js).

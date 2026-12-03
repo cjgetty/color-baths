@@ -47,3 +47,7 @@ I can give the image a warm backing and still present it inside a near-neutral m
 ## December 2, 2026 · Comparing named finishes
 
 I can print the same seed on three Fujicolor Crystal Archive Type DPII finishes. My digital studies use a deeper shadow for Glossy, a fine irregular texture for Lustre, and a fine repeating texture for Silk. I checked that the five paper choices produce five distinct renderings. These are screen interpretations. [Fujifilm Type DPII paper guide](https://www.originalphotopaper.com/wp-content/uploads/2025/02/PIB-DPII.pdf)
+
+## December 2, 2026 · Writing my studio guide
+
+I traced a print from seed to dye density to paper. My guide includes an experiment I can repeat to compare travel and diffusion. [Studio guide](wiki/Home.md)
