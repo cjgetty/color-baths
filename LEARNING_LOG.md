@@ -63,3 +63,7 @@ I chose six common mobile screen proportions and export at three times their rep
 ## December 2, 2026 · Choosing an export frame
 
 I can compare the phone or desktop crop before preparing my file. The Duo has separate outer and unfolded frames. I keep the target pixel dimensions fixed when I add a border, so the artwork fits inside the chosen frame.
+
+## December 2, 2026 · Showing when a file is ready
+
+I reused the filled studio button style for Download PNG. Its darker background shows me which action to take once my file is ready.
