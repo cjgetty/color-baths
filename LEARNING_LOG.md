@@ -39,3 +39,7 @@ Light reflected by a backing travels through my image on the way down and again 
 ## December 2, 2026 · Developing three dyes
 
 I gave cyan, magenta, and yellow slightly different responses to exposure. As light builds up, the dyes gain density at different rates, so a warm overlap can shift hue as it darkens. These curves are an artistic approximation. I checked an old bookmarked recipe against the earlier renderer and compared the three exposure levels. I can now switch between Classic and Layered, and judge the same print at three doses.
+
+## December 2, 2026 · Leaving the margin white
+
+I can give the image a warm backing and still present it inside a near-neutral margin. My new Maxima and Velvet studies share a bright base. I used deeper shadows for Maxima and gentler contrast for Velvet as visual approximations. I can compare them at the same exposure in the paper proof strip. [Fujifilm paper guide](https://www.fujifilm.com/us/en/business/photofinishing/paper-lab-products)

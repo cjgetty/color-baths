@@ -34,7 +34,7 @@ function renderPreview(canvas, s, shortSide) {
 
 const proofPanel = document.querySelector('#proof-panel');
 const proofAxis = document.querySelector('#proof-axis');
-const proofChoices = {dose: [[50,'Low · 50'],[100,'Medium · 100'],[150,'High · 150']], stock: [['smooth','Smooth'],['fiber','Fiber'],['backed','Warm-backed']], travel: [[0,'Still'],[35,'Short travel'],[85,'Long travel']]};
+const proofChoices = {dose: [[50,'Low · 50'],[100,'Medium · 100'],[150,'High · 150']], stock: [['smooth','Smooth'],['fiber','Fiber'],['backed','Warm-backed'],['maxima','Maxima'],['velvet','Velvet']], travel: [[0,'Still'],[35,'Short travel'],[85,'Long travel']]};
 
 function drawProofs() {
   if (!proofPanel.open || !settings.checkValidity()) return;

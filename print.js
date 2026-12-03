@@ -37,6 +37,7 @@ const ColorBath = (() => {
     if (version >= 2 && random() < 0.24) layers.splice(1);
     if (version >= 2 && random() < 0.28) settings.stock = 'backed';
     settings.response = version >= 2 && random() < 0.75 ? 'layered' : 'classic';
+    if (version >= 2 && random() < 0.5) settings.stock = random() < 0.5 ? 'maxima' : 'velvet';
     return settings;
   }
 
@@ -116,13 +117,29 @@ const ColorBath = (() => {
             yellow = yellow * 0.96 / (1 + 0.045*yellow);
           }
           const r = Math.exp(-cyan), g = Math.exp(-magenta), b = Math.exp(-yellow);
+          const bareMargin = x<border || y<border || x>=width-border || y>=height-border;
+          if (bareMargin && ['backed','fiber'].includes(settings.stock)) {
+            pixels[i]=248+grain; pixels[i+1]=247+grain; pixels[i+2]=245+grain;
+            pixels[i+3]=255;
+            continue;
+          }
+          if (settings.stock === 'maxima' || settings.stock === 'velvet') {
+            const matte = settings.stock === 'velvet';
+            const floor = matte ? 17 : 4;
+            const response = matte ? 0.95 : 1.09;
+            pixels[i]=floor+(248-floor)*r**response+grain;
+            pixels[i+1]=floor+(248-floor)*g**response+grain;
+            pixels[i+2]=floor+(247-floor)*b**response+grain;
+            pixels[i+3]=255;
+            continue;
+          }
           if (settings.stock === 'backed') {
             // Light reflected by the backing passes through the image twice.
             const fiber = 0.5 + noise(Math.floor(paperX/23),Math.floor(paperY/5),seed);
             const backing = 0.94 + 0.06*fiber;
             pixels[i]   = 8 + 151*r + 90*backing*r*r + grain;
-            pixels[i+1] = 7 + 151*g + 68*backing*g*g + grain;
-            pixels[i+2] = 9 + 151*b + 34*backing*b*b + grain;
+            pixels[i+1] = 7 + 151*g + 78*backing*g*g + grain;
+            pixels[i+2] = 9 + 151*b + 62*backing*b*b + grain;
             pixels[i+3] = 255;
             continue;
           }
