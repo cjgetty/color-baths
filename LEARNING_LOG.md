@@ -59,3 +59,7 @@ I can now open Wiki in the studio header, read about a setting, and return to th
 ## December 2, 2026 · Cropping for a phone
 
 I chose six common mobile screen proportions and export at three times their reported dimensions. The crop keeps the artwork proportional and trims the paper border. [Worldwide mobile screen sizes](https://gs.statcounter.com/screen-resolution-market-share/mobile/worldwide)
+
+## December 2, 2026 · Choosing an export frame
+
+I can compare the phone or desktop crop before preparing my file. The Duo has separate outer and unfolded frames. I keep the target pixel dimensions fixed when I add a border, so the artwork fits inside the chosen frame.

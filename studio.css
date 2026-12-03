@@ -26,3 +26,5 @@ label{display:grid;gap:.3rem;font-size:.85rem;margin:.7rem 0}select,input[type=n
 #wiki li { margin-block:.55rem; }
 
 #mobile-size-label[hidden]{display:none}
+
+.border-choice{display:flex;align-items:center;gap:.45rem}#crop-preview{max-height:180px;margin:.8rem auto}#download{color:#633b58}#export-panel{margin-bottom:.65rem}

@@ -63,6 +63,7 @@ function draw() {
   const s = readSettings();
   renderPreview(paper, s, 600);
   drawProofs();
+  refreshExport();
   document.querySelector('#edition').textContent='Study '+s.seed;
   document.querySelector('#dimensions').textContent=s.format === 'portrait' ? '8 × 10 in' : '10 × 8 in';
   history.replaceState(null,'','#'+new URLSearchParams(s));
@@ -86,33 +87,48 @@ settings.onchange=()=>{
   draw();
 };
 
-const outputFormat = document.querySelector('#output-format');
-const mobileSize = document.querySelector('#mobile-size');
-outputFormat.onchange = () => {
-  const mobile = outputFormat.value === 'mobile';
-  document.querySelector('#mobile-size-label').hidden = !mobile;
-  exportButton.textContent = mobile ? 'Export background · PNG' : 'Export print · PNG';
-};
+const size = document.querySelector('#export-size');
+const border = document.querySelector('#export-border');
+const panel = document.querySelector('#export-panel');
+const download = document.querySelector('#download');
+let revision = 0;
 
-function wallpaper(sheet, width, height) {
-  const canvas = document.createElement('canvas');
+function frame(sheet, canvas, width, height, framed) {
   canvas.width = width;
   canvas.height = height;
-  // Crop inside the paper margin and scale equally along both axes.
-  const inset = Math.ceil(Math.min(sheet.width,sheet.height)*0.022)+1;
-  const scale = Math.min((sheet.width-2*inset)/width,(sheet.height-2*inset)/height);
-  const sw = width*scale, sh = height*scale;
   const ctx = canvas.getContext('2d');
+  const pad = framed ? Math.ceil(Math.min(width,height)*0.022) : 0;
+  const inset = Math.ceil(Math.min(sheet.width,sheet.height)*0.022)+1;
+  ctx.drawImage(sheet,0,0,1,1,0,0,width,height);
+  const dw = width-2*pad, dh = height-2*pad;
+  const scale = Math.min((sheet.width-2*inset)/dw,(sheet.height-2*inset)/dh);
+  const sw = dw*scale, sh = dh*scale;
   ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(sheet,(sheet.width-sw)/2,(sheet.height-sh)/2,sw,sh,0,0,width,height);
-  return canvas;
+  ctx.drawImage(sheet,(sheet.width-sw)/2,(sheet.height-sh)/2,sw,sh,pad,pad,dw,dh);
 }
+
+function exportDimensions() {
+  return size.value === 'print' ? dimensions(readSettings().format,2400) : size.value.split('x').map(Number);
+}
+
+function refreshExport() {
+  revision++;
+  if (download.href) URL.revokeObjectURL(download.href);
+  download.removeAttribute('href');
+  download.hidden = true;
+  if (!panel.open) return;
+  const [w,h] = exportDimensions();
+  const factor = 250/Math.max(w,h);
+  frame(paper,document.querySelector('#crop-preview'),Math.round(w*factor),Math.round(h*factor),border.checked);
+}
+size.onchange = border.onchange = refreshExport;
+panel.ontoggle = refreshExport;
 
 exportButton.onclick=async()=>{
   const s=readSettings();
   if (!settings.reportValidity()) return;
-  const mobile = outputFormat.value === 'mobile';
-  const [mw,mh] = mobileSize.value.split('x').map(Number);
+  const request = revision;
+  const [width,height] = exportDimensions();
   exportButton.disabled=true;
   statusLine.value='Rendering print…';
   try {
@@ -125,12 +141,16 @@ exportButton.onclick=async()=>{
       ctx.putImageData(strip,0,y);
       await new Promise(resolve=>setTimeout(resolve,0));
     }
-    const output = mobile ? wallpaper(canvas,mw,mh) : canvas;
+    const output = document.createElement('canvas');
+    if (request !== revision) {statusLine.value=''; return;}
+    if (size.value === 'print' && border.checked) {output.width=w;output.height=h;output.getContext('2d').drawImage(canvas,0,0);} else frame(canvas,output,width,height,border.checked);
     const blob=await new Promise(resolve=>output.toBlob(resolve,'image/png'));
-    const url=URL.createObjectURL(blob), link=document.createElement('a');
-    link.href=url; link.download='color-baths-'+s.seed+(mobile ? '-wallpaper-'+mw+'x'+mh : '')+'.png'; link.click();
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
-    statusLine.value=(mobile ? 'Background exported · ' : 'Print exported · ')+output.width+' × '+output.height+' px';
+    if (request !== revision) {statusLine.value=''; return;}
+    if (download.href) URL.revokeObjectURL(download.href);
+    download.href=URL.createObjectURL(blob);
+    download.download='color-baths-'+s.seed+'-'+width+'x'+height+'.png';
+    download.hidden=false;
+    statusLine.value='PNG ready · '+width+' × '+height+' px';
   } catch { statusLine.value='Export failed. Try again.'; }
   finally { exportButton.disabled=false; }
 };

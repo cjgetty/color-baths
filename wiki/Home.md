@@ -36,7 +36,7 @@ The paper names come from Fujifilm. The tonal choices above describe our rendere
 
 **Compare proofs** holds the composition steady. Light travel compares 0, 35, and 85. Paper stock compares all five surfaces. Exposure series compares 50, 100, and 150. Selecting a thumbnail applies that setting to the main print.
 
-**Export print · PNG** renders the current sheet at 2400 × 3000 pixels, or the landscape equivalent. At 8 × 10 inches that gives me 300 pixels per inch.
+**Full-sheet PNG** renders the current sheet at 2400 × 3000 pixels, or the landscape equivalent. At 8 × 10 inches that gives me 300 pixels per inch.
 
 ## How a print develops
 
@@ -51,4 +51,4 @@ The paper names come from Fujifilm. The tonal choices above describe our rendere
 
 The recipe and exposure math live in [print.js](../print.js). The controls, proof strips, bookmarks, and export live in [studio.js](../studio.js).
 
-Under Export settings I can choose Mobile background and a portrait size. Export centers the crop inside the paper border and scales it to fill the screen. My full print and bookmarked composition stay available.
+In Export settings I choose a print, phone display, or desktop size, then choose whether to include the paper border. The preview shows the centered crop. Prepare PNG creates the file; Download PNG saves it when I choose.
