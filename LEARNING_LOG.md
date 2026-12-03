@@ -67,3 +67,7 @@ I can compare the phone or desktop crop before preparing my file. The Duo has se
 ## December 2, 2026 · Showing when a file is ready
 
 I reused the filled studio button style for Download PNG. Its darker background shows me which action to take once my file is ready.
+
+## December 2, 2026 · Setting type for the studio
+
+I used JetBrains Mono for the controls and measurements, and system sans serif for longer wiki passages. Giving previews their own sizing rules lets the print, proof strip, and export crop share a page without competing for space.
