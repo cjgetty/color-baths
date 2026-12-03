@@ -11,3 +11,16 @@ label{display:grid;gap:.3rem;font-size:.85rem;margin:.7rem 0}select,input[type=n
 @media(max-width:700px){main{grid-template-columns:1fr;gap:1rem;padding:1rem 0}canvas{max-height:60dvh}header{justify-content:space-between}aside{max-width:100%}}
 
 #proofs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}#proofs button{padding:.25rem;font-size:.77rem}#proofs canvas{width:100%;margin-bottom:.35rem}#proofs [aria-pressed=true]{outline:2px solid #713c63}
+
+
+#wiki-link, #wiki a { color: #633b58; text-underline-offset: .2em; }
+#wiki-link { margin-left:auto; padding:.45rem; }
+#wiki { width:min(44rem,90vw); max-height:82dvh; box-sizing:border-box; padding:clamp(1rem,4vw,2.4rem); color:inherit; background:#f8f5ef; border:1px solid #bcb5aa; line-height:1.55; }
+#wiki::backdrop { background:rgb(41 33 32 / 55%); }
+#wiki form { text-align:right; }
+#wiki button { width:auto; }
+#wiki h1 { font-size:2.1rem; }
+#wiki h2 { margin:1.7rem 0 .5rem; }
+#wiki table { width:100%; border-collapse:collapse; font-size:.93rem; }
+#wiki td,#wiki th { padding:.55rem .4rem; border-bottom:1px solid #cfc7bc; text-align:left; vertical-align:top; }
+#wiki li { margin-block:.55rem; }

@@ -125,3 +125,18 @@ if(validSeed) {
   }
 }
 draw();
+
+const wiki = document.querySelector('#wiki');
+const wikiLink = document.querySelector('#wiki-link');
+wikiLink.onclick = event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  wiki.showModal();
+};
+if (new URLSearchParams(location.search).has('wiki')) wiki.showModal();
+wiki.onclose = () => {
+  const url = new URL(location.href);
+  url.searchParams.delete('wiki');
+  history.replaceState(null, '', url);
+  wikiLink.focus();
+};

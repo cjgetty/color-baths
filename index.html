@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Color Baths · Print studio</title>
 <link rel="stylesheet" href="studio.css"><script defer src="print.js"></script><script defer src="studio.js"></script></head>
-<body><header><h1>Color Baths</h1><span>Cameraless color studies</span></header><main><figure><canvas id="paper" width="480" height="600" aria-label="Generated abstract color print"></canvas><figcaption><span id="edition"></span><span id="dimensions"></span></figcaption></figure>
+<body><header><h1>Color Baths</h1><span>Cameraless color studies</span><a id="wiki-link" href="?wiki">Wiki</a></header><main><figure><canvas id="paper" width="480" height="600" aria-label="Generated abstract color print"></canvas><figcaption><span id="edition"></span><span id="dimensions"></span></figcaption></figure>
 <aside><h2>Print studio</h2><button id="generate" class="primary">Generate with my settings</button><button id="randomize">Randomize all</button><button id="export">Export print · PNG</button>
 <details id="proof-panel"><summary>Compare proofs</summary>
 <label>Test strip<select id="proof-axis"><option value="travel">Light travel</option><option value="stock">Paper stock</option><option value="dose">Exposure series</option></select></label>
@@ -18,4 +18,108 @@
 <label>Light travel<input id="travel" type="range" min="0" max="100"></label>
 <label>Diffusion<input id="softness" type="range" min="10" max="100"></label>
 <label>Paper grain<input id="grain" type="range" min="0" max="100"></label>
-</form></details><output id="status" role="status"></output></aside></main></body></html>
+</form></details><output id="status" role="status"></output></aside></main><dialog id="wiki" aria-label="Color Baths studio guide"><form method="dialog"><button>Back to studio</button></form><article><h1 id="color-baths-studio-guide">Color Baths studio guide</h1>
+<p>When I find a print I want to work on, I bookmark the full URL first. Then I open <strong>Compare proofs → Paper stock</strong> and look at the same dark overlap and the same patch of bare margin in every thumbnail. That gives me two places to look while everything else stays steady.</p>
+<h2 id="choosing-paper">Choosing paper</h2>
+<p>These are digital studies of photographic papers. A PNG can suggest a finish through tone and texture. How glossy the finished object looks also depends on the sheet I actually print on.</p>
+<table>
+<thead>
+<tr>
+<th>Paper base</th>
+<th>What I look for in Color Baths</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fujicolor DPII Glossy</td>
+<td>Deep shadows and a comparatively smooth surface. I look inside the darkest overlap for detail.</td>
+</tr>
+<tr>
+<td>Fujicolor DPII Lustre</td>
+<td>Fine, irregular texture. I compare an even wash against the same area on Glossy.</td>
+</tr>
+<tr>
+<td>Fujicolor DPII Silk</td>
+<td>A small repeating weave. I look at the full-size export to see its pattern.</td>
+</tr>
+<tr>
+<td>Fujicolor Maxima</td>
+<td>Strong density and a deep black point. Dense overlaps give me the clearest comparison.</td>
+</tr>
+<tr>
+<td>Fujicolor Velvet</td>
+<td>A raised black point and gentler contrast. A dark pool can separate from its surroundings differently here.</td>
+</tr>
+</tbody>
+</table>
+<p>The paper names come from Fujifilm. The tonal choices above describe our renderer. <a href="https://www.originalphotopaper.com/wp-content/uploads/2025/02/PIB-DPII.pdf">Fujifilm Type DPII finishes</a> · <a href="https://www.fujifilm.com/us/en/business/photofinishing/paper-lab-products">Fujifilm professional paper range</a></p>
+<h2 id="working-the-controls">Working the controls</h2>
+<p><strong>Generate with my settings</strong> draws a fresh composition using my printing choices. <strong>Randomize all</strong> chooses both. To reprint the same gesture, I leave the seed alone and change one setting.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Composition seed (0–4294967295)</td>
+<td>Starts a repeatable sequence. Typing a seed keeps my printing settings. Bookmarking the full URL saves both.</td>
+</tr>
+<tr>
+<td>Paper format</td>
+<td>Frames the composition as 8 × 10 portrait or 10 × 8 landscape.</td>
+</tr>
+<tr>
+<td>Paper base</td>
+<td>Selects the surface and tonal study described above.</td>
+</tr>
+<tr>
+<td>Color family</td>
+<td>Marigold, Ultramarine, Carmine, Viridian, and Mulberry each supply four dye mixtures. Their overlaps produce additional colors.</td>
+</tr>
+<tr>
+<td>Paper response</td>
+<td>Classic uses a common response curve. Layered lets each dye gain density at a different rate. A warm overlap can change hue as I increase exposure.</td>
+</tr>
+<tr>
+<td>Exposure (40–160)</td>
+<td>Scales the dose. At 100 the multiplier is one. Increasing it generally darkens exposed areas.</td>
+</tr>
+<tr>
+<td>Magenta filtration (−50 to 50)</td>
+<td>Raising it weakens magenta buildup and lets more green appear. Zero is neutral.</td>
+</tr>
+<tr>
+<td>Yellow filtration (−50 to 50)</td>
+<td>Raising it weakens yellow buildup and lets more blue appear. Zero is neutral.</td>
+</tr>
+<tr>
+<td>Light travel (0–100)</td>
+<td>Zero holds the first gesture still. Increasing it spreads that gesture’s exposure along a longer curved path.</td>
+</tr>
+<tr>
+<td>Diffusion (10–100)</td>
+<td>Softens the transition across a gesture’s edge, even when travel is zero.</td>
+</tr>
+<tr>
+<td>Paper grain (0–100)</td>
+<td>Controls fine surface variation. A quiet midtone in the full-size export is a good place to inspect it.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Compare proofs</strong> holds the composition steady. Light travel compares 0, 35, and 85. Paper stock compares all five surfaces. Exposure series compares 50, 100, and 150. Selecting a thumbnail applies that setting to the main print.</p>
+<p><strong>Export print · PNG</strong> renders the current sheet at 2400 × 3000 pixels, or the landscape equivalent. At 8 × 10 inches that gives me 300 pixels per inch.</p>
+<h2 id="how-a-print-develops">How a print develops</h2>
+<ol>
+<li><strong>Draw the recipe.</strong> The seed starts a repeatable sequence of numbers. Those numbers choose each gesture’s position, direction, width, length, and strength. Some seeds leave a single gesture on the page.</li>
+<li><strong>Shape the light.</strong> At each point on the paper, the renderer asks how much light each gesture contributes. A veil sweeps across one side of an edge, a bloom gathers around a center, and a ribbon forms a band. A bending centerline and gradual falloff give them fluid contours.</li>
+<li><strong>Move the first gesture.</strong> The light follows a field of directions across the sheet. Each sampled position gets a fraction of the allotted exposure. Closely spaced samples at the slow end can make a dense pool; farther apart they can leave a tail.</li>
+<li><strong>Build dye density.</strong> Each gesture contributes cyan, magenta, and yellow in proportions chosen by the color family. At an overlap the contributions add. Cyan absorbs red, magenta absorbs green, and yellow absorbs blue. Two bright passages can meet in a deep shadow.</li>
+<li><strong>Develop the sheet.</strong> Exposure scales the dose, filtration adjusts color balance, and paper response controls how the dyes gain density. The stock turns these densities into visible red, green, and blue values. The unexposed margin shows the paper base.</li>
+<li><strong>Resolve the surface.</strong> Seeded variation supplies fine grain and texture. Proofs, preview, and export sample the same composition in paper coordinates. The larger export resolves finer detail.</li>
+</ol>
+<p><strong>One experiment I can repeat.</strong> Bookmark a print. Select Still and raise Diffusion. Watch how both sides of a band soften. Reopen the bookmark and select Long travel. Look for a directional tail. These two prints let me distinguish a soft edge from a moving exposure.</p>
+<p>The recipe and exposure math live in <a href="./print.js">print.js</a>. The controls, proof strips, bookmarks, and export live in <a href="./studio.js">studio.js</a>.</p>
+</article></dialog></body></html>

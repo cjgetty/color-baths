@@ -51,3 +51,7 @@ I can print the same seed on three Fujicolor Crystal Archive Type DPII finishes.
 ## December 2, 2026 · Writing my studio guide
 
 I traced a print from seed to dye density to paper. My guide includes an experiment I can repeat to compare travel and diffusion. [Studio guide](wiki/Home.md)
+
+## December 2, 2026 · Reading beside my print
+
+I can now open Wiki in the studio header, read about a setting, and return to the same print. The guide uses the same paper tones and type as the studio.
