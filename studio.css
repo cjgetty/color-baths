@@ -24,3 +24,5 @@ label{display:grid;gap:.3rem;font-size:.85rem;margin:.7rem 0}select,input[type=n
 #wiki table { width:100%; border-collapse:collapse; font-size:.93rem; }
 #wiki td,#wiki th { padding:.55rem .4rem; border-bottom:1px solid #cfc7bc; text-align:left; vertical-align:top; }
 #wiki li { margin-block:.55rem; }
+
+#mobile-size-label[hidden]{display:none}

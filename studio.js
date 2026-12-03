@@ -86,9 +86,33 @@ settings.onchange=()=>{
   draw();
 };
 
+const outputFormat = document.querySelector('#output-format');
+const mobileSize = document.querySelector('#mobile-size');
+outputFormat.onchange = () => {
+  const mobile = outputFormat.value === 'mobile';
+  document.querySelector('#mobile-size-label').hidden = !mobile;
+  exportButton.textContent = mobile ? 'Export background · PNG' : 'Export print · PNG';
+};
+
+function wallpaper(sheet, width, height) {
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  // Crop inside the paper margin and scale equally along both axes.
+  const inset = Math.ceil(Math.min(sheet.width,sheet.height)*0.022)+1;
+  const scale = Math.min((sheet.width-2*inset)/width,(sheet.height-2*inset)/height);
+  const sw = width*scale, sh = height*scale;
+  const ctx = canvas.getContext('2d');
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(sheet,(sheet.width-sw)/2,(sheet.height-sh)/2,sw,sh,0,0,width,height);
+  return canvas;
+}
+
 exportButton.onclick=async()=>{
   const s=readSettings();
   if (!settings.reportValidity()) return;
+  const mobile = outputFormat.value === 'mobile';
+  const [mw,mh] = mobileSize.value.split('x').map(Number);
   exportButton.disabled=true;
   statusLine.value='Rendering print…';
   try {
@@ -101,11 +125,12 @@ exportButton.onclick=async()=>{
       ctx.putImageData(strip,0,y);
       await new Promise(resolve=>setTimeout(resolve,0));
     }
-    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+    const output = mobile ? wallpaper(canvas,mw,mh) : canvas;
+    const blob=await new Promise(resolve=>output.toBlob(resolve,'image/png'));
     const url=URL.createObjectURL(blob), link=document.createElement('a');
-    link.href=url; link.download='color-baths-'+s.seed+'.png'; link.click();
+    link.href=url; link.download='color-baths-'+s.seed+(mobile ? '-wallpaper-'+mw+'x'+mh : '')+'.png'; link.click();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
-    statusLine.value='Print exported · '+w+' × '+h+' px';
+    statusLine.value=(mobile ? 'Background exported · ' : 'Print exported · ')+output.width+' × '+output.height+' px';
   } catch { statusLine.value='Export failed. Try again.'; }
   finally { exportButton.disabled=false; }
 };

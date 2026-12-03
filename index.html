@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Color Baths · Print studio</title>
 <link rel="stylesheet" href="studio.css"><script defer src="print.js"></script><script defer src="studio.js"></script></head>
 <body><header><h1>Color Baths</h1><span>Cameraless color studies</span><a id="wiki-link" href="?wiki">Wiki</a></header><main><figure><canvas id="paper" width="480" height="600" aria-label="Generated abstract color print"></canvas><figcaption><span id="edition"></span><span id="dimensions"></span></figcaption></figure>
-<aside><h2>Print studio</h2><button id="generate" class="primary">Generate with my settings</button><button id="randomize">Randomize all</button><button id="export">Export print · PNG</button>
+<aside><h2>Print studio</h2><button id="generate" class="primary">Generate with my settings</button><button id="randomize">Randomize all</button><details><summary>Export settings</summary><label>Output<select id="output-format"><option value="print">Full print</option><option value="mobile">Mobile background</option></select></label><label id="mobile-size-label" hidden>Wallpaper size<select id="mobile-size"><option value="1242x2688">1242 × 2688 px</option><option value="1080x2400">1080 × 2400 px</option><option value="1152x2496">1152 × 2496 px</option><option value="1170x2532">1170 × 2532 px</option><option value="1179x2619">1179 × 2619 px</option><option value="1080x2340">1080 × 2340 px</option></select></label></details><button id="export">Export print · PNG</button>
 <details id="proof-panel"><summary>Compare proofs</summary>
 <label>Test strip<select id="proof-axis"><option value="travel">Light travel</option><option value="stock">Paper stock</option><option value="dose">Exposure series</option></select></label>
 <div id="proofs"></div></details>
@@ -122,4 +122,4 @@
 </ol>
 <p><strong>One experiment I can repeat.</strong> Bookmark a print. Select Still and raise Diffusion. Watch how both sides of a band soften. Reopen the bookmark and select Long travel. Look for a directional tail. These two prints let me distinguish a soft edge from a moving exposure.</p>
 <p>The recipe and exposure math live in <a href="./print.js">print.js</a>. The controls, proof strips, bookmarks, and export live in <a href="./studio.js">studio.js</a>.</p>
-</article></dialog></body></html>
+<p>Under Export settings I can choose Mobile background and a portrait size. Export centers the crop inside the paper border and scales it to fill the screen. My full print and bookmarked composition stay available.</p></article></dialog></body></html>

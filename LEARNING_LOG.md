@@ -55,3 +55,7 @@ I traced a print from seed to dye density to paper. My guide includes an experim
 ## December 2, 2026 · Reading beside my print
 
 I can now open Wiki in the studio header, read about a setting, and return to the same print. The guide uses the same paper tones and type as the studio.
+
+## December 2, 2026 · Cropping for a phone
+
+I chose six common mobile screen proportions and export at three times their reported dimensions. The crop keeps the artwork proportional and trims the paper border. [Worldwide mobile screen sizes](https://gs.statcounter.com/screen-resolution-market-share/mobile/worldwide)

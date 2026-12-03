@@ -50,3 +50,5 @@ The paper names come from Fujifilm. The tonal choices above describe our rendere
 **One experiment I can repeat.** Bookmark a print. Select Still and raise Diffusion. Watch how both sides of a band soften. Reopen the bookmark and select Long travel. Look for a directional tail. These two prints let me distinguish a soft edge from a moving exposure.
 
 The recipe and exposure math live in [print.js](../print.js). The controls, proof strips, bookmarks, and export live in [studio.js](../studio.js).
+
+Under Export settings I can choose Mobile background and a portrait size. Export centers the crop inside the paper border and scales it to fill the screen. My full print and bookmarked composition stay available.
