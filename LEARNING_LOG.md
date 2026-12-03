@@ -27,3 +27,7 @@ I also learned why the surface deserves a separate experiment. Albarrán Cabrera
 ## December 2, 2026 · Moving one exposure
 
 I can now send the first light gesture along a curved path. Each sampled position gets a fraction of the exposure time. The slow start places several samples close together, so one end can feel heavier. Some seeds leave this gesture alone on the page. My first comparison is to hold the seed and paper steady and change Travel.
+
+## December 2, 2026 · Comparing three proofs
+
+A test strip lets me make one decision at a time. Still, Short travel, and Long travel use the same seed, paper, and exposure. Selecting a thumbnail applies its travel distance to the main print and its export. Each thumbnail calls the same renderer as the full print.

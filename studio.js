@@ -24,13 +24,45 @@ function dimensions(format, shortSide) {
   return format === 'portrait' ? [shortSide,longSide] : [longSide,shortSide];
 }
 
-function draw() {
-  const s = readSettings();
-  const [w,h] = dimensions(s.format,600);
-  paper.width=w; paper.height=h;
-  const ctx=paper.getContext('2d'), image=ctx.createImageData(w,h);
+function renderPreview(canvas, s, shortSide) {
+  const [w,h] = dimensions(s.format,shortSide);
+  canvas.width=w; canvas.height=h;
+  const ctx=canvas.getContext('2d'), image=ctx.createImageData(w,h);
   ColorBath.renderer(s.seed,s,w,h)(image.data,0,h);
   ctx.putImageData(image,0,0);
+}
+
+const proofPanel = document.querySelector('#proof-panel');
+const proofAxis = document.querySelector('#proof-axis');
+const proofChoices = {travel: [[0,'Still'],[35,'Short travel'],[85,'Long travel']]};
+
+function drawProofs() {
+  if (!proofPanel.open || !settings.checkValidity()) return;
+  const s = readSettings();
+  const axis = proofAxis.value;
+  const container = document.querySelector('#proofs');
+  container.replaceChildren();
+  for (const [value, label] of proofChoices[axis]) {
+    const button = document.createElement('button');
+    const canvas = document.createElement('canvas');
+    renderPreview(canvas, {...s, [axis]:value}, 100);
+    button.append(canvas, label);
+    button.setAttribute('aria-pressed', String(value === s[axis]));
+    button.onclick = () => {
+      settings.elements[axis].value = value;
+      draw();
+      container.children[proofChoices[axis].findIndex(choice => choice[0] === value)].focus();
+    };
+    container.append(button);
+  }
+}
+proofPanel.ontoggle = drawProofs;
+proofAxis.onchange = drawProofs;
+
+function draw() {
+  const s = readSettings();
+  renderPreview(paper, s, 600);
+  drawProofs();
   document.querySelector('#edition').textContent='Study '+s.seed;
   document.querySelector('#dimensions').textContent=s.format === 'portrait' ? '8 × 10 in' : '10 × 8 in';
   history.replaceState(null,'','#'+new URLSearchParams(s));
