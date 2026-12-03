@@ -1,0 +1,5 @@
+# Color Bath
+
+A browser-based studio for abstract cameraless color studies. Open index.html in a desktop browser, or serve this directory with a static web server. Generate print draws a fresh seed. Darkroom settings reveal the seed, color filtration, paper, exposure, and diffusion. On a server, bookmark the full URL to retain the current print and its edits.
+
+Prints build up cyan, magenta, and yellow density from overlapping veils, blooms, and ribbons. This is an artistic model of color exposure. The PNG contains 2400 × 3000 pixels (or the landscape equivalent). Set the print size to 8 × 10 inches for 300 pixels per inch.

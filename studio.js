@@ -1,0 +1,85 @@
+'use strict';
+
+const settings = document.querySelector('#settings');
+const controls = [...settings.elements];
+const paper = document.querySelector('#paper');
+const statusLine = document.querySelector('#status');
+const exportButton = document.querySelector('#export');
+const freshSeed = () => crypto.getRandomValues(new Uint32Array(1))[0];
+
+function readSettings() {
+  return Object.fromEntries(controls.map(control => [control.id,
+    control.tagName === 'SELECT' ? control.value : control.valueAsNumber]));
+}
+
+function loadSeed(seed) {
+  const values = {...ColorBath.recipe(seed), seed};
+  controls.forEach(control => { control.value = values[control.id]; });
+}
+
+function dimensions(format, shortSide) {
+  const longSide = shortSide * 5/4;
+  return format === 'portrait' ? [shortSide,longSide] : [longSide,shortSide];
+}
+
+function draw() {
+  const s = readSettings();
+  const [w,h] = dimensions(s.format,600);
+  paper.width=w; paper.height=h;
+  const ctx=paper.getContext('2d'), image=ctx.createImageData(w,h);
+  ColorBath.renderer(s.seed,s,w,h)(image.data,0,h);
+  ctx.putImageData(image,0,0);
+  document.querySelector('#edition').textContent='Study '+s.seed;
+  document.querySelector('#dimensions').textContent=s.format === 'portrait' ? '8 × 10 in' : '10 × 8 in';
+  history.replaceState(null,'','#'+new URLSearchParams(s));
+}
+
+function generate() {
+  loadSeed(freshSeed());
+  draw();
+}
+
+document.querySelector('#generate').onclick=generate;
+settings.onsubmit=event=>event.preventDefault();
+settings.onchange=event=>{
+  if (!settings.reportValidity()) return;
+  if (event.target.id==='seed') loadSeed(event.target.valueAsNumber);
+  draw();
+};
+
+exportButton.onclick=async()=>{
+  const s=readSettings();
+  if (!settings.reportValidity()) return;
+  exportButton.disabled=true;
+  statusLine.value='Rendering print…';
+  try {
+    const [w,h]=dimensions(s.format,2400);
+    const canvas=document.createElement('canvas'); canvas.width=w; canvas.height=h;
+    const ctx=canvas.getContext('2d'), render=ColorBath.renderer(s.seed,s,w,h);
+    for(let y=0;y<h;y+=40) {
+      const rows=Math.min(40,h-y), strip=ctx.createImageData(w,rows);
+      render(strip.data,y,rows);
+      ctx.putImageData(strip,0,y);
+      await new Promise(resolve=>setTimeout(resolve,0));
+    }
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+    const url=URL.createObjectURL(blob), link=document.createElement('a');
+    link.href=url; link.download='color-bath-'+s.seed+'.png'; link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    statusLine.value='Print exported · '+w+' × '+h+' px';
+  } catch { statusLine.value='Export failed. Try again.'; }
+  finally { exportButton.disabled=false; }
+};
+
+const saved=new URLSearchParams(location.hash.slice(1));
+const validSeed=/^\d{1,10}$/.test(saved.get('seed')) && Number(saved.get('seed'))<=4294967295;
+loadSeed(validSeed ? Number(saved.get('seed')) : freshSeed());
+if(validSeed) {
+  for(const control of controls) {
+    const value=saved.get(control.id);
+    if(value===null) continue;
+    if(control.tagName==='SELECT' && ![...control.options].some(option=>option.value===value)) continue;
+    control.value=value;
+  }
+}
+draw();
