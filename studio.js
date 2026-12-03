@@ -34,16 +34,19 @@ function draw() {
   history.replaceState(null,'','#'+new URLSearchParams(s));
 }
 
-function generate() {
+function randomize() {
   loadSeed(freshSeed());
   draw();
 }
 
-document.querySelector('#generate').onclick=generate;
+document.querySelector('#generate').onclick = () => {
+  settings.elements.seed.value = freshSeed();
+  draw();
+};
+document.querySelector('#randomize').onclick = randomize;
 settings.onsubmit=event=>event.preventDefault();
-settings.onchange=event=>{
+settings.onchange=()=>{
   if (!settings.reportValidity()) return;
-  if (event.target.id==='seed') loadSeed(event.target.valueAsNumber);
   draw();
 };
 
