@@ -34,7 +34,7 @@ function renderPreview(canvas, s, shortSide) {
 
 const proofPanel = document.querySelector('#proof-panel');
 const proofAxis = document.querySelector('#proof-axis');
-const proofChoices = {dose: [[50,'Low · 50'],[100,'Medium · 100'],[150,'High · 150']], stock: [['smooth','Smooth'],['fiber','Fiber'],['backed','Warm-backed'],['maxima','Maxima'],['velvet','Velvet']], travel: [[0,'Still'],[35,'Short travel'],[85,'Long travel']]};
+const proofChoices = {dose: [[50,'Low · 50'],[100,'Medium · 100'],[150,'High · 150']], stock: [['glossy','DPII Glossy'],['lustre','DPII Lustre'],['silk','DPII Silk'],['maxima','Maxima'],['velvet','Velvet']], travel: [[0,'Still'],[35,'Short travel'],[85,'Long travel']]};
 
 function drawProofs() {
   if (!proofPanel.open || !settings.checkValidity()) return;
@@ -117,7 +117,8 @@ loadSeed(validSeed ? Number(saved.get('seed')) : freshSeed());
 if(validSeed) {
   if (!saved.has('response')) settings.elements.response.value = 'classic';
   for(const control of controls) {
-    const value=saved.get(control.id);
+    let value=saved.get(control.id);
+    if (control.id === 'stock') value = ({fiber:'lustre', smooth:'glossy', backed:'silk'})[value] ?? value;
     if(value===null) continue;
     if(control.tagName==='SELECT' && ![...control.options].some(option=>option.value===value)) continue;
     control.value=value;

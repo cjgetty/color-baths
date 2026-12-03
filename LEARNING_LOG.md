@@ -43,3 +43,7 @@ I gave cyan, magenta, and yellow slightly different responses to exposure. As li
 ## December 2, 2026 · Leaving the margin white
 
 I can give the image a warm backing and still present it inside a near-neutral margin. My new Maxima and Velvet studies share a bright base. I used deeper shadows for Maxima and gentler contrast for Velvet as visual approximations. I can compare them at the same exposure in the paper proof strip. [Fujifilm paper guide](https://www.fujifilm.com/us/en/business/photofinishing/paper-lab-products)
+
+## December 2, 2026 · Comparing named finishes
+
+I can print the same seed on three Fujicolor Crystal Archive Type DPII finishes. My digital studies use a deeper shadow for Glossy, a fine irregular texture for Lustre, and a fine repeating texture for Silk. I checked that the five paper choices produce five distinct renderings. These are screen interpretations. [Fujifilm Type DPII paper guide](https://www.originalphotopaper.com/wp-content/uploads/2025/02/PIB-DPII.pdf)

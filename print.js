@@ -30,12 +30,12 @@ const ColorBath = (() => {
         strength:0.65 + random() * 0.75, dye:i % 4};
     });
     const settings = {layers, format:random() < 0.7 ? 'portrait' : 'landscape',
-      stock:random() < 0.65 ? 'fiber' : 'smooth', palette:Object.keys(dyes)[Math.floor(random()*5)],
+      stock:random() < 0.65 ? 'lustre' : 'glossy', palette:Object.keys(dyes)[Math.floor(random()*5)],
       dose:70 + Math.floor(random()*55), magenta:Math.round(random()*26-13),
       yellow:Math.round(random()*26-13), softness:22+Math.floor(random()*68), grain:22+Math.floor(random()*52)};
     settings.travel = version >= 2 ? Math.round(random()*100) : 0;
     if (version >= 2 && random() < 0.24) layers.splice(1);
-    if (version >= 2 && random() < 0.28) settings.stock = 'backed';
+    if (version >= 2 && random() < 0.28) settings.stock = 'silk';
     settings.response = version >= 2 && random() < 0.75 ? 'layered' : 'classic';
     if (version >= 2 && random() < 0.5) settings.stock = random() < 0.5 ? 'maxima' : 'velvet';
     return settings;
@@ -84,7 +84,9 @@ const ColorBath = (() => {
     const composition = recipe(seed, settings.version).layers;
     const layers = [...movingGesture(composition[0], settings.travel), ...composition.slice(1)];
     const palette = dyes[settings.palette];
-    const isFiber = settings.stock === 'fiber';
+    const silk = settings.stock === 'silk';
+    const lustre = settings.stock === 'lustre';
+    const shadowFloor = silk ? 12 : lustre ? 9 : 5;
     const diffusion = 0.48 + settings.softness / 34;
     const strength = settings.dose / 100;
     const greenResponse = Math.exp(-settings.magenta / 85);
@@ -105,7 +107,7 @@ const ColorBath = (() => {
           }
           const paperX=Math.floor(x*2400/shortest), paperY=Math.floor(y*2400/shortest);
           const tooth=noise(Math.floor(paperX/8),Math.floor(paperY/4),seed);
-          const grain=(noise(paperX,paperY,seed)*8 + tooth*(isFiber?6:2))*settings.grain/65;
+          const grain=(noise(paperX,paperY,seed)*8 + tooth*(lustre?5:2))*settings.grain/65;
           const i=4*((y-row)*width+x);
           cyan *= strength;
           magenta = magenta * strength * greenResponse;
@@ -117,12 +119,6 @@ const ColorBath = (() => {
             yellow = yellow * 0.96 / (1 + 0.045*yellow);
           }
           const r = Math.exp(-cyan), g = Math.exp(-magenta), b = Math.exp(-yellow);
-          const bareMargin = x<border || y<border || x>=width-border || y>=height-border;
-          if (bareMargin && ['backed','fiber'].includes(settings.stock)) {
-            pixels[i]=248+grain; pixels[i+1]=247+grain; pixels[i+2]=245+grain;
-            pixels[i+3]=255;
-            continue;
-          }
           if (settings.stock === 'maxima' || settings.stock === 'velvet') {
             const matte = settings.stock === 'velvet';
             const floor = matte ? 17 : 4;
@@ -133,19 +129,10 @@ const ColorBath = (() => {
             pixels[i+3]=255;
             continue;
           }
-          if (settings.stock === 'backed') {
-            // Light reflected by the backing passes through the image twice.
-            const fiber = 0.5 + noise(Math.floor(paperX/23),Math.floor(paperY/5),seed);
-            const backing = 0.94 + 0.06*fiber;
-            pixels[i]   = 8 + 151*r + 90*backing*r*r + grain;
-            pixels[i+1] = 7 + 151*g + 78*backing*g*g + grain;
-            pixels[i+2] = 9 + 151*b + 62*backing*b*b + grain;
-            pixels[i+3] = 255;
-            continue;
-          }
-          pixels[i]=8 + 241*r + grain;
-          pixels[i+1]=7 + (isFiber?237:242)*g + grain;
-          pixels[i+2]=9 + (isFiber?226:241)*b + grain;
+          const weave = silk ? Math.cos((paperX+paperY)*0.72)*Math.cos((paperX-paperY)*0.64)*settings.grain/35 : 0;
+          pixels[i]=shadowFloor+(248-shadowFloor)*r + grain + weave;
+          pixels[i+1]=shadowFloor+(247-shadowFloor)*g + grain + weave;
+          pixels[i+2]=shadowFloor+(247-shadowFloor)*b + grain + weave;
           pixels[i+3]=255;
         }
       }
