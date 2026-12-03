@@ -71,3 +71,7 @@ I reused the filled studio button style for Download PNG. Its darker background 
 ## December 2, 2026 · Setting type for the studio
 
 I used JetBrains Mono for the controls and measurements, and system sans serif for longer wiki passages. Giving previews their own sizing rules lets the print, proof strip, and export crop share a page without competing for space.
+
+## December 2, 2026 · Publishing the studio
+
+I can share a public studio link with a saved print recipe in the URL. GitHub Pages serves the files from main, and the visitor’s browser renders the print.
