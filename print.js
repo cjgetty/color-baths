@@ -10,7 +10,7 @@ const ColorBath = (() => {
     Mulberry: [[0.94,2.6,0.32],[0.12,1.85,1.5],[1.85,0.22,0.12],[0.05,0.33,2.15]],
   };
 
-  function recipe(seed) {
+  function recipe(seed, version = 2) {
     let state = seed >>> 0;
     const random = () => {
       state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
@@ -29,10 +29,13 @@ const ColorBath = (() => {
         width:0.07 + random() * 0.27, length:0.32 + random() * 0.64,
         strength:0.65 + random() * 0.75, dye:i % 4};
     });
-    return {layers, format:random() < 0.7 ? 'portrait' : 'landscape',
+    const settings = {layers, format:random() < 0.7 ? 'portrait' : 'landscape',
       stock:random() < 0.65 ? 'fiber' : 'smooth', palette:Object.keys(dyes)[Math.floor(random()*5)],
       dose:70 + Math.floor(random()*55), magenta:Math.round(random()*26-13),
       yellow:Math.round(random()*26-13), softness:22+Math.floor(random()*68), grain:22+Math.floor(random()*52)};
+    settings.travel = version >= 2 ? Math.round(random()*100) : 0;
+    if (version >= 2 && random() < 0.24) layers.splice(1);
+    return settings;
   }
 
   function noise(x, y, seed) {
@@ -56,9 +59,27 @@ const ColorBath = (() => {
     return layer.strength * t*t*(3-2*t);
   }
 
+  // Follow a direction field. Equal-time poses share one layer's exposure.
+  function movingGesture(layer, travel) {
+    if (!travel) return [layer];
+    const count = 1 + Math.ceil(travel / 8);
+    const poses = [];
+    let x = layer.x, y = layer.y;
+    for (let i = 0; i < count; i++) {
+      poses.push({...layer, x, y, strength: layer.strength / count});
+      const t = i / (count - 1);
+      const speed = (0.15 + 1.7 * t) * travel / (200 * (count - 1));
+      const angle = layer.phase + 1.6*Math.sin(4*x + 2*y + layer.phase);
+      x += speed * Math.cos(angle);
+      y += speed * Math.sin(angle);
+    }
+    return poses;
+  }
+
   // Work in normalized paper coordinates so exports replay the same exposure.
   function renderer(seed, settings, width, height) {
-    const {layers} = recipe(seed);
+    const composition = recipe(seed, settings.version).layers;
+    const layers = [...movingGesture(composition[0], settings.travel), ...composition.slice(1)];
     const palette = dyes[settings.palette];
     const isFiber = settings.stock === 'fiber';
     const diffusion = 0.48 + settings.softness / 34;

@@ -23,3 +23,7 @@ I was thinking of diffusion as the way to get a fluid edge. Reading about Lea Co
 My next experiment would be three proofs from a single seed. I would hold the color, paper, and total exposure steady and change how far the light travels. A flow field is a set of directions across the page. I could use it to guide the path of an exposure. Averaging the light along that path would let me compare the shape of the trail without making a longer path automatically darker. [Tyler Hobbs on flow fields](https://www.tylerxhobbs.com/words/flow-fields)
 
 I also learned why the surface deserves a separate experiment. Albarrán Cabrera describe light passing through printed gampi paper and reflecting from gold behind it. For a digital study I could try a warm backing that shows through pale passages. I would judge the exported study on an actual sheet as well as on screen. [Albarrán Cabrera on their printing process](https://www.artdoc.photo/articles/the-golden-leaves)
+
+## December 2, 2026 · Moving one exposure
+
+I can now send the first light gesture along a curved path. Each sampled position gets a fraction of the exposure time. The slow start places several samples close together, so one end can feel heavier. Some seeds leave this gesture alone on the page. My first comparison is to hold the seed and paper steady and change Travel.

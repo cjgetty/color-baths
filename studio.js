@@ -7,13 +7,15 @@ const statusLine = document.querySelector('#status');
 const exportButton = document.querySelector('#export');
 const freshSeed = () => crypto.getRandomValues(new Uint32Array(1))[0];
 
+let version = 2;
+
 function readSettings() {
-  return Object.fromEntries(controls.map(control => [control.id,
-    control.tagName === 'SELECT' ? control.value : control.valueAsNumber]));
+  return {version, ...Object.fromEntries(controls.map(control => [control.id,
+    control.tagName === 'SELECT' ? control.value : control.valueAsNumber]))};
 }
 
 function loadSeed(seed) {
-  const values = {...ColorBath.recipe(seed), seed};
+  const values = {...ColorBath.recipe(seed, version), seed};
   controls.forEach(control => { control.value = values[control.id]; });
 }
 
@@ -35,11 +37,13 @@ function draw() {
 }
 
 function randomize() {
+  version = 2;
   loadSeed(freshSeed());
   draw();
 }
 
 document.querySelector('#generate').onclick = () => {
+  version = 2;
   settings.elements.seed.value = freshSeed();
   draw();
 };
@@ -76,6 +80,7 @@ exportButton.onclick=async()=>{
 
 const saved=new URLSearchParams(location.hash.slice(1));
 const validSeed=/^\d{1,10}$/.test(saved.get('seed')) && Number(saved.get('seed'))<=4294967295;
+if (validSeed && saved.get('version') !== '2') version = 1;
 loadSeed(validSeed ? Number(saved.get('seed')) : freshSeed());
 if(validSeed) {
   for(const control of controls) {
