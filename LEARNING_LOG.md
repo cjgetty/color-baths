@@ -15,3 +15,11 @@ I can follow one part of the code now. When I press **Generate print**, the stud
 I want to see how different compositions look on the same paper with the same color family. My old Generate button picked a seed and copied its suggested settings into every control. That explained why my exposure kept changing.
 
 Now I can use **Generate with my settings** to change just the composition seed. **Randomize all** also picks the printing settings. In a browser check, a Viridian print at exposure 151 changed composition and kept its settings. Putting the original seed back produced the same pixels as the first print. I can use that repeatability to compare two prints and know which choice made the difference.
+
+## December 2, 2026 · What moves during an exposure?
+
+I was thinking of diffusion as the way to get a fluid edge. Reading about Lea Colombo’s darkroom work gave me another question. What if the light moved while the paper was being exposed? In the code today, a ribbon gets wider or softer, but it stays in one place. I checked 128 seeds. All used three to five layers. There is room for a print made from one slow gesture with a lot of paper showing. [Colombo on working with light and form](https://www.cos.com/en-de/features/people/interview-lea-colombo-ss22-collection)
+
+My next experiment would be three proofs from a single seed. I would hold the color, paper, and total exposure steady and change how far the light travels. A flow field is a set of directions across the page. I could use it to guide the path of an exposure. Averaging the light along that path would let me compare the shape of the trail without making a longer path automatically darker. [Tyler Hobbs on flow fields](https://www.tylerxhobbs.com/words/flow-fields)
+
+I also learned why the surface deserves a separate experiment. Albarrán Cabrera describe light passing through printed gampi paper and reflecting from gold behind it. For a digital study I could try a warm backing that shows through pale passages. I would judge the exported study on an actual sheet as well as on screen. [Albarrán Cabrera on their printing process](https://www.artdoc.photo/articles/the-golden-leaves)
