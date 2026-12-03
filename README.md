@@ -7,3 +7,5 @@ Prints build up cyan, magenta, and yellow density from overlapping veils, blooms
 Run ‘node serve.mjs’ from this folder for the local preview at http://127.0.0.1:5182/. The server uses Node’s built-in modules.
 
 [My Color Baths learning log](LEARNING_LOG.md)
+
+Open **Compare proofs** to test light travel, paper stock, or exposure on the same composition. Select a proof to apply it to the main print and PNG. Under **Darkroom settings**, choose Classic or Layered color response to compare how the dyes build up. Older links replay with their original composition and classic response.

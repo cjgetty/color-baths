@@ -36,6 +36,7 @@ const ColorBath = (() => {
     settings.travel = version >= 2 ? Math.round(random()*100) : 0;
     if (version >= 2 && random() < 0.24) layers.splice(1);
     if (version >= 2 && random() < 0.28) settings.stock = 'backed';
+    settings.response = version >= 2 && random() < 0.75 ? 'layered' : 'classic';
     return settings;
   }
 
@@ -105,11 +106,18 @@ const ColorBath = (() => {
           const tooth=noise(Math.floor(paperX/8),Math.floor(paperY/4),seed);
           const grain=(noise(paperX,paperY,seed)*8 + tooth*(isFiber?6:2))*settings.grain/65;
           const i=4*((y-row)*width+x);
+          cyan *= strength;
+          magenta = magenta * strength * greenResponse;
+          yellow = yellow * strength * blueResponse;
+          if (settings.response === 'layered') {
+            // Smooth monotone shoulders keep the three dye layers distinct at high exposure.
+            cyan = cyan * 1.08 / (1 + 0.07*cyan);
+            magenta = magenta * 1.18 / (1 + 0.11*magenta);
+            yellow = yellow * 0.96 / (1 + 0.045*yellow);
+          }
+          const r = Math.exp(-cyan), g = Math.exp(-magenta), b = Math.exp(-yellow);
           if (settings.stock === 'backed') {
             // Light reflected by the backing passes through the image twice.
-            const r = Math.exp(-cyan*strength);
-            const g = Math.exp(-magenta*strength*greenResponse);
-            const b = Math.exp(-yellow*strength*blueResponse);
             const fiber = 0.5 + noise(Math.floor(paperX/23),Math.floor(paperY/5),seed);
             const backing = 0.94 + 0.06*fiber;
             pixels[i]   = 8 + 151*r + 90*backing*r*r + grain;
@@ -118,9 +126,9 @@ const ColorBath = (() => {
             pixels[i+3] = 255;
             continue;
           }
-          pixels[i]=8 + 241*Math.exp(-cyan*strength) + grain;
-          pixels[i+1]=7 + (isFiber?237:242)*Math.exp(-magenta*strength*greenResponse) + grain;
-          pixels[i+2]=9 + (isFiber?226:241)*Math.exp(-yellow*strength*blueResponse) + grain;
+          pixels[i]=8 + 241*r + grain;
+          pixels[i+1]=7 + (isFiber?237:242)*g + grain;
+          pixels[i+2]=9 + (isFiber?226:241)*b + grain;
           pixels[i+3]=255;
         }
       }

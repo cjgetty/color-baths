@@ -4,13 +4,14 @@
 <body><header><h1>Color Baths</h1><span>Cameraless color studies</span></header><main><figure><canvas id="paper" width="480" height="600" aria-label="Generated abstract color print"></canvas><figcaption><span id="edition"></span><span id="dimensions"></span></figcaption></figure>
 <aside><h2>Print studio</h2><button id="generate" class="primary">Generate with my settings</button><button id="randomize">Randomize all</button><button id="export">Export print · PNG</button>
 <details id="proof-panel"><summary>Compare proofs</summary>
-<label>Test strip<select id="proof-axis"><option value="travel">Light travel</option><option value="stock">Paper stock</option></select></label>
+<label>Test strip<select id="proof-axis"><option value="travel">Light travel</option><option value="stock">Paper stock</option><option value="dose">Exposure series</option></select></label>
 <div id="proofs"></div></details>
 <details><summary>Darkroom settings</summary><form id="settings">
 <label>Composition seed<input id="seed" type="number" min="0" max="4294967295" step="1" required></label>
 <label>Paper format<select id="format"><option value="portrait">8 × 10 · Portrait</option><option value="landscape">10 × 8 · Landscape</option></select></label>
 <label>Paper base<select id="stock"><option value="fiber">Warm fiber</option><option value="smooth">Cool smooth</option><option value="backed">Warm-backed translucent</option></select></label>
 <label>Color family<select id="palette"><option>Marigold</option><option>Ultramarine</option><option>Carmine</option><option>Viridian</option><option>Mulberry</option></select></label>
+<label>Paper response<select id="response"><option value="layered">Layered color response</option><option value="classic">Classic response</option></select></label>
 <label>Exposure<input id="dose" type="range" min="40" max="160"></label>
 <label>Magenta filtration<input id="magenta" type="range" min="-50" max="50"></label>
 <label>Yellow filtration<input id="yellow" type="range" min="-50" max="50"></label>

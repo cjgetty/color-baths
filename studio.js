@@ -34,7 +34,7 @@ function renderPreview(canvas, s, shortSide) {
 
 const proofPanel = document.querySelector('#proof-panel');
 const proofAxis = document.querySelector('#proof-axis');
-const proofChoices = {stock: [['smooth','Smooth'],['fiber','Fiber'],['backed','Warm-backed']], travel: [[0,'Still'],[35,'Short travel'],[85,'Long travel']]};
+const proofChoices = {dose: [[50,'Low · 50'],[100,'Medium · 100'],[150,'High · 150']], stock: [['smooth','Smooth'],['fiber','Fiber'],['backed','Warm-backed']], travel: [[0,'Still'],[35,'Short travel'],[85,'Long travel']]};
 
 function drawProofs() {
   if (!proofPanel.open || !settings.checkValidity()) return;
@@ -115,6 +115,7 @@ const validSeed=/^\d{1,10}$/.test(saved.get('seed')) && Number(saved.get('seed')
 if (validSeed && saved.get('version') !== '2') version = 1;
 loadSeed(validSeed ? Number(saved.get('seed')) : freshSeed());
 if(validSeed) {
+  if (!saved.has('response')) settings.elements.response.value = 'classic';
   for(const control of controls) {
     const value=saved.get(control.id);
     if(value===null) continue;

@@ -35,3 +35,7 @@ A test strip lets me make one decision at a time. Still, Short travel, and Long 
 ## December 2, 2026 · Printing over a warm backing
 
 Light reflected by a backing travels through my image on the way down and again on the way out. I used that idea to make a warm backing most visible where the image is thin. I checked that bare paper is warmer and that all three stocks can appear in the generator. I can compare them with the Paper stock test strip.
+
+## December 2, 2026 · Developing three dyes
+
+I gave cyan, magenta, and yellow slightly different responses to exposure. As light builds up, the dyes gain density at different rates, so a warm overlap can shift hue as it darkens. These curves are an artistic approximation. I checked an old bookmarked recipe against the earlier renderer and compared the three exposure levels. I can now switch between Classic and Layered, and judge the same print at three doses.
