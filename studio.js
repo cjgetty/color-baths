@@ -64,7 +64,7 @@ exportButton.onclick=async()=>{
     }
     const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
     const url=URL.createObjectURL(blob), link=document.createElement('a');
-    link.href=url; link.download='color-bath-'+s.seed+'.png'; link.click();
+    link.href=url; link.download='color-baths-'+s.seed+'.png'; link.click();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
     statusLine.value='Print exported · '+w+' × '+h+' px';
   } catch { statusLine.value='Export failed. Try again.'; }
