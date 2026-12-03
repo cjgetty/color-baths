@@ -31,3 +31,7 @@ I can now send the first light gesture along a curved path. Each sampled positio
 ## December 2, 2026 · Comparing three proofs
 
 A test strip lets me make one decision at a time. Still, Short travel, and Long travel use the same seed, paper, and exposure. Selecting a thumbnail applies its travel distance to the main print and its export. Each thumbnail calls the same renderer as the full print.
+
+## December 2, 2026 · Printing over a warm backing
+
+Light reflected by a backing travels through my image on the way down and again on the way out. I used that idea to make a warm backing most visible where the image is thin. I checked that bare paper is warmer and that all three stocks can appear in the generator. I can compare them with the Paper stock test strip.

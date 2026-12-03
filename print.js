@@ -35,6 +35,7 @@ const ColorBath = (() => {
       yellow:Math.round(random()*26-13), softness:22+Math.floor(random()*68), grain:22+Math.floor(random()*52)};
     settings.travel = version >= 2 ? Math.round(random()*100) : 0;
     if (version >= 2 && random() < 0.24) layers.splice(1);
+    if (version >= 2 && random() < 0.28) settings.stock = 'backed';
     return settings;
   }
 
@@ -104,6 +105,19 @@ const ColorBath = (() => {
           const tooth=noise(Math.floor(paperX/8),Math.floor(paperY/4),seed);
           const grain=(noise(paperX,paperY,seed)*8 + tooth*(isFiber?6:2))*settings.grain/65;
           const i=4*((y-row)*width+x);
+          if (settings.stock === 'backed') {
+            // Light reflected by the backing passes through the image twice.
+            const r = Math.exp(-cyan*strength);
+            const g = Math.exp(-magenta*strength*greenResponse);
+            const b = Math.exp(-yellow*strength*blueResponse);
+            const fiber = 0.5 + noise(Math.floor(paperX/23),Math.floor(paperY/5),seed);
+            const backing = 0.94 + 0.06*fiber;
+            pixels[i]   = 8 + 151*r + 90*backing*r*r + grain;
+            pixels[i+1] = 7 + 151*g + 68*backing*g*g + grain;
+            pixels[i+2] = 9 + 151*b + 34*backing*b*b + grain;
+            pixels[i+3] = 255;
+            continue;
+          }
           pixels[i]=8 + 241*Math.exp(-cyan*strength) + grain;
           pixels[i+1]=7 + (isFiber?237:242)*Math.exp(-magenta*strength*greenResponse) + grain;
           pixels[i+2]=9 + (isFiber?226:241)*Math.exp(-yellow*strength*blueResponse) + grain;
