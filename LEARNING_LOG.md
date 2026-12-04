@@ -75,3 +75,6 @@ I used JetBrains Mono for the controls and measurements, and system sans serif f
 ## December 2, 2026 · Publishing the studio
 
 I can share a public studio link with a saved print recipe in the URL. GitHub Pages serves the files from main, and the visitor’s browser renders the print.
+
+### 2026-12-03
+I can keep six recipes in the open studio. I checked that returning to a thumbnail restores its recipe and keeping an edited exposure respects the six-print limit.

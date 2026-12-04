@@ -69,16 +69,40 @@ function draw() {
   history.replaceState(null,'','#'+new URLSearchParams(s));
 }
 
+const recent = document.querySelector('#recent-prints');
+
+function keepPrint() {
+  if (!settings.reportValidity()) return;
+  const recipe = readSettings();
+  const key = new URLSearchParams(recipe).toString();
+  if ([...recent.children].some(button => button.dataset.recipe === key)) return;
+  const button = document.createElement('button');
+  button.dataset.recipe = key;
+  const thumb = document.createElement('canvas');
+  renderPreview(thumb, recipe, 96);
+  button.append(thumb, recipe.palette + ' ' + recipe.seed);
+  button.onclick = () => {
+    version = recipe.version;
+    controls.forEach(control => { control.value = recipe[control.id]; });
+    draw();
+  };
+  recent.prepend(button);
+  if (recent.children.length > 6) recent.lastElementChild.remove();
+}
+document.querySelector('#keep-proof').onclick = keepPrint;
+
 function randomize() {
   version = 2;
   loadSeed(freshSeed());
   draw();
+  keepPrint();
 }
 
 document.querySelector('#generate').onclick = () => {
   version = 2;
   settings.elements.seed.value = freshSeed();
   draw();
+  keepPrint();
 };
 document.querySelector('#randomize').onclick = randomize;
 settings.onsubmit=event=>event.preventDefault();
@@ -170,6 +194,7 @@ if(validSeed) {
   }
 }
 draw();
+keepPrint();
 
 const wiki = document.querySelector('#wiki');
 const wikiLink = document.querySelector('#wiki-link');

@@ -121,3 +121,8 @@ output:not(:empty) { padding-top: .65rem; }
   #paper { max-height: 60dvh; }
   header span { order: 1; flex-basis: 100%; }
 }
+
+#contact-sheet { width: min(100%, 38rem); }
+#recent-prints { display: grid; grid-template-columns: repeat(auto-fit,minmax(6rem,1fr)); gap: .5rem; margin-top: .5rem; }
+#recent-prints button { padding: .35rem; font-size: .7rem; overflow-wrap: anywhere; }
+#recent-prints canvas { margin: 0 auto .35rem; }
