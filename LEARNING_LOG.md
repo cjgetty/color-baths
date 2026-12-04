@@ -126,3 +126,4 @@ I checked that the studio guide opens and covers keeping, inspecting, and sharin
 
 ### 2026-12-03
 I separated the reason for building Color Baths from the steps for using it. I checked that the local guide opens with the project context and that its instructions address the visitor directly.
+I gave cameraless color and learning JavaScript equal weight in the opening, and verified the revised paragraph in the local guide.
