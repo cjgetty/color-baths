@@ -133,3 +133,5 @@ output:not(:empty) { padding-top: .65rem; }
 figcaption { align-items: center; }
 #settings label:has(input[type="range"]) { grid-template-columns: 1fr auto; }
 #settings input[type="range"] { grid-column: 1 / -1; }
+
+#keep-feedback:not(:empty) { display: block; }

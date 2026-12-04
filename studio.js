@@ -126,7 +126,10 @@ document.querySelector('#copy-link').onclick = async () => {
   }
 };
 
+const keepFeedback = document.querySelector('#keep-feedback');
+
 function draw() {
+  keepFeedback.textContent = '';
   for (const update of sliderValues) update();
   shareUrl.hidden = true;
   const s = readSettings();
@@ -144,7 +147,7 @@ function keepPrint() {
   if (!settings.reportValidity()) return;
   const recipe = readSettings();
   const key = new URLSearchParams(recipe).toString();
-  if ([...recent.children].some(button => button.dataset.recipe === key)) return;
+  if ([...recent.children].some(button => button.dataset.recipe === key)) return false;
   const button = document.createElement('button');
   button.dataset.recipe = key;
   const thumb = document.createElement('canvas');
@@ -157,8 +160,15 @@ function keepPrint() {
   };
   recent.prepend(button);
   if (recent.children.length > 6) recent.lastElementChild.remove();
+  return true;
 }
-document.querySelector('#keep-proof').onclick = keepPrint;
+document.querySelector('#keep-proof').onclick = () => {
+  const added = keepPrint();
+  if (added === undefined) return;
+  keepFeedback.textContent = added
+    ? 'Proof kept. Its thumbnail is first on the sheet.'
+    : 'This proof is already on the sheet.';
+};
 
 function randomize() {
   version = 2;

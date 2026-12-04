@@ -93,3 +93,6 @@ I aligned the desktop header to the displayed paper. A resize observer tracks th
 
 ### 2026-12-03
 I shared the paper’s left inset between the header and footer so their rules frame the print at the same width. I checked both edges in Edge with portrait and landscape prints at desktop and narrow widths.
+
+### 2026-12-03
+I added a message directly below Keep proof because a duplicate recipe leaves the thumbnails unchanged. I checked in Edge that an existing print shows a duplicate message, a changed exposure clears it, and keeping the new exposure confirms the addition.
