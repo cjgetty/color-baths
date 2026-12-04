@@ -108,3 +108,6 @@ I used an unexposed corner as a paper sample for wallpaper borders. I checked th
 
 ### 2026-12-03
 I changed the crop during an export and checked that the old job released the button and left no ready message or download.
+
+### 2026-12-03
+I checked that a future version leaves its URL intact and shows a recovery action, while an old link without a version still loads the legacy recipe.

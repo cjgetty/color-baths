@@ -292,6 +292,14 @@ exportButton.onclick=async()=>{
 
 function loadFromLocation() {
   const saved=new URLSearchParams(location.hash.slice(1));
+  const requestedVersion = saved.get('version');
+  const unsupported = requestedVersion !== null && !['1', '2'].includes(requestedVersion);
+  document.querySelector('#unsupported').hidden = !unsupported;
+  document.querySelector('main').hidden = unsupported;
+  if (unsupported) {
+    document.querySelector('#unsupported-title').focus();
+    return;
+  }
   const validSeed=/^\d{1,10}$/.test(saved.get('seed')) && Number(saved.get('seed'))<=4294967295;
   version = validSeed && saved.get('version') !== '2' ? 1 : 2;
   loadSeed(validSeed ? Number(saved.get('seed')) : freshSeed());
@@ -308,6 +316,9 @@ function loadFromLocation() {
   draw();
   keepPrint();
 }
+document.querySelector('#start-fresh').onclick = () => {
+  location.hash = 'version=2&seed=' + freshSeed();
+};
 window.addEventListener('hashchange', loadFromLocation);
 loadFromLocation();
 
