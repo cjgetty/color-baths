@@ -152,7 +152,17 @@ function keepPrint() {
   button.dataset.recipe = key;
   const thumb = document.createElement('canvas');
   renderPreview(thumb, recipe, 96);
-  button.append(thumb, recipe.palette + ' ' + recipe.seed);
+  const previous = [...recent.children]
+    .map(item => new URLSearchParams(item.dataset.recipe))
+    .find(item => item.get('seed') === String(recipe.seed));
+  const differences = previous ? controls
+    .filter(control => previous.get(control.id) !== String(recipe[control.id]))
+    .map(control => {
+      const name = control.labels[0].firstChild.textContent.trim();
+      const value = control.selectedOptions?.[0]?.textContent ?? control.value;
+      return name + ' ' + value;
+    }) : [];
+  button.append(thumb, [recipe.palette + ' ' + recipe.seed, ...differences].join(' · '));
   button.onclick = () => {
     version = recipe.version;
     controls.forEach(control => { control.value = recipe[control.id]; });
@@ -210,6 +220,13 @@ function frame(sheet, canvas, width, height, framed) {
   ctx.drawImage(sheet,(sheet.width-sw)/2,(sheet.height-sh)/2,sw,sh,pad,pad,dw,dh);
 }
 
+function exportFilename(recipe, width, height, framed) {
+  const key = new URLSearchParams(recipe).toString() + [width, height, framed].join('/');
+  let hash = 2166136261;
+  for (const character of key) hash = Math.imul(hash ^ character.charCodeAt(0), 16777619);
+  return 'color-baths-' + recipe.seed + '-' + (hash >>> 0).toString(36) + '-' + width + 'x' + height + '.png';
+}
+
 function exportDimensions() {
   return size.value === 'print' ? dimensions(readSettings().format,2400) : size.value.split('x').map(Number);
 }
@@ -251,7 +268,7 @@ exportButton.onclick=async()=>{
     if (request !== revision) {statusLine.value=''; return;}
     if (download.href) URL.revokeObjectURL(download.href);
     download.href=URL.createObjectURL(blob);
-    download.download='color-baths-'+s.seed+'-'+width+'x'+height+'.png';
+    download.download=exportFilename(s, width, height, border.checked);
     download.hidden=false;
     statusLine.value='PNG ready · '+width+' × '+height+' px';
   } catch { statusLine.value='Export failed. Try again.'; }

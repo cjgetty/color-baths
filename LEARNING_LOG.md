@@ -99,3 +99,6 @@ I added a message directly below Keep proof because a duplicate recipe leaves th
 
 ### 2026-12-03
 I checked that following another recipe in the same tab updates the visible study and exposure. The browser regression page exercises that navigation again.
+
+### 2026-12-03
+I kept two exposures of one composition and checked that the changed exposure appears on its thumbnail and produces a different export name.
