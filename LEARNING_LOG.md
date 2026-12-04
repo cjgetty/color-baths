@@ -131,3 +131,5 @@ I gave cameraless color and learning JavaScript equal weight in the opening, and
 I revised the guide opening to explain my reasons in my own voice. I checked that the edit was confined to the introduction in the studio page.
 
 I connected the studio introduction to my photography background and to two works that informed its treatment of paper and moving light. I checked that both references appear before the printing instructions in the local guide.
+
+I moved my artist statement under About Color Baths at the end of the Guide so the first section explains how to make a print. I checked that both the new guide address and the earlier wiki bookmark open the renamed dialog.

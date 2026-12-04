@@ -134,6 +134,7 @@ const sliderValues = controls.filter(control => control.type === 'range').map(co
 const shareUrl = document.querySelector('#share-url');
 document.querySelector('#copy-link').onclick = async () => {
   const url = new URL(location.href);
+  url.searchParams.delete('guide');
   url.searchParams.delete('wiki');
   try {
     await navigator.clipboard.writeText(url.href);
@@ -343,17 +344,19 @@ document.querySelector('#start-fresh').onclick = () => {
 window.addEventListener('hashchange', loadFromLocation);
 loadFromLocation();
 
-const wiki = document.querySelector('#wiki');
-const wikiLink = document.querySelector('#wiki-link');
-wikiLink.onclick = event => {
+const guide = document.querySelector('#guide');
+const guideLink = document.querySelector('#guide-link');
+guideLink.onclick = event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  wiki.showModal();
+  guide.showModal();
 };
-if (new URLSearchParams(location.search).has('wiki')) wiki.showModal();
-wiki.onclose = () => {
+const guideParams = new URLSearchParams(location.search);
+if (guideParams.has('guide') || guideParams.has('wiki')) guide.showModal();
+guide.onclose = () => {
   const url = new URL(location.href);
+  url.searchParams.delete('guide');
   url.searchParams.delete('wiki');
   history.replaceState(null, '', url);
-  wikiLink.focus();
+  guideLink.focus();
 };

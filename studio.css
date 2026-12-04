@@ -40,7 +40,7 @@ header span, footer, figcaption, output { color: var(--muted); font-size: .78rem
 h1, h2 { margin: 0; font: 400 1.4rem/1.25 var(--mono); letter-spacing: -.045em; }
 h1 { font-size: clamp(1.8rem, 4vw, 3rem); }
 a { color: var(--accent); text-underline-offset: .2em; }
-#wiki-link { margin-left: auto; }
+#guide-link { margin-left: auto; }
 footer { display: block; margin-top: auto; padding-block: 1rem; border-top: 1px solid var(--rule); }
 
 main {
@@ -100,7 +100,7 @@ input[type="range"] { width: 100%; margin-inline: 0; }
 #proofs [aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 output:not(:empty) { padding-top: .65rem; }
 
-#wiki {
+#guide {
   width: min(46rem, 94vw);
   max-height: 85dvh;
   padding: clamp(1rem, 4vw, 2.5rem);
@@ -108,14 +108,14 @@ output:not(:empty) { padding-top: .65rem; }
   color: var(--ink);
   background: var(--surface);
 }
-#wiki::backdrop { background: rgb(41 33 32 / 55%); }
-#wiki article { font: 1rem/1.65 var(--sans); }
-#wiki button { width: auto; margin: 0 0 1rem auto; }
-#wiki h1 { font-size: 2rem; }
-#wiki h2 { margin-block: 1.75rem .5rem; }
-#wiki table { width: 100%; border-collapse: collapse; font-size: .92rem; }
-#wiki th, #wiki td { padding: .55rem .4rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
-#wiki li { margin-block: .55rem; }
+#guide::backdrop { background: rgb(41 33 32 / 55%); }
+#guide article { font: 1rem/1.65 var(--sans); }
+#guide button { width: auto; margin: 0 0 1rem auto; }
+#guide h1 { font-size: 2rem; }
+#guide h2 { margin-block: 1.75rem .5rem; }
+#guide table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+#guide th, #guide td { padding: .55rem .4rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+#guide li { margin-block: .55rem; }
 
 @media (max-width: 44rem) {
   main { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-block: 1rem; }
