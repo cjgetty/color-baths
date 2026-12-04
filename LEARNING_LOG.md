@@ -114,3 +114,6 @@ I checked that a future version leaves its URL intact and shows a recovery actio
 
 ### 2026-12-03
 I checked that the detail outline reaches the same bottom-right corner as the sampled patch and disappears when proofing closes.
+
+### 2026-12-03
+I captured a small reference print for each recipe version and checked that a cropped region reproduces every corresponding pixel on the sheet.

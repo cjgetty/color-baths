@@ -13,3 +13,5 @@ Run ‘node serve.mjs’ from this folder for the local preview at http://127.0.
 Open **Compare proofs** to test light travel, paper stock, or exposure on the same composition. Select a proof to apply it to the main print and PNG. Under **Adjust print**, choose Classic or Layered color response to compare how the dyes build up. Older links replay with their original composition and classic response.
 
 [Studio wiki — papers, settings, and how a print develops](wiki/Home.md)
+
+Run `node --test tests/renderer.test.mjs` for renderer regressions. With the local server running, open `/tests/navigation.html` for the recipe navigation check.

@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 
 const assets = new Map([
   ['/fonts/JetBrainsMono-Regular.woff2', ['fonts/JetBrainsMono-Regular.woff2', 'font/woff2']],
+  ['/tests/navigation.html', ['tests/navigation.html', 'text/html']],
   ['/', ['index.html', 'text/html']],
   ['/index.html', ['index.html', 'text/html']],
   ['/studio.css', ['studio.css', 'text/css']],
