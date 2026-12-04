@@ -136,3 +136,6 @@ I moved my artist statement under About Color Baths at the end of the Guide so t
 
 ### 2026-12-03
 I added a brief fade from the paper base when a print develops. The browser changes the canvas opacity while the finished pixels stay available for export. I checked both generation buttons, reduced motion, and identical canvas data before and after the reveal.
+
+### 2026-12-04
+I stopped using the displayed paper width to position the studio header and footer. A shared responsive page width keeps the controls steady while I rotate the sheet. I checked both orientations at three window widths.

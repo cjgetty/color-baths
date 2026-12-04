@@ -3,17 +3,6 @@
 const settings = document.querySelector('#settings');
 const controls = [...settings.elements];
 const paper = document.querySelector('#paper');
-const printColumn = paper.closest('figure');
-
-function updatePrintInset() {
-  const inset = paper.getBoundingClientRect().left - printColumn.getBoundingClientRect().left;
-  document.body.style.setProperty('--print-inset', inset + 'px');
-}
-
-const layoutObserver = new ResizeObserver(updatePrintInset);
-layoutObserver.observe(paper);
-layoutObserver.observe(printColumn);
-
 const statusLine = document.querySelector('#status');
 const exportButton = document.querySelector('#export');
 const freshSeed = () => crypto.getRandomValues(new Uint32Array(1))[0];

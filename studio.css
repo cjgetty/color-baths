@@ -5,6 +5,7 @@
 }
 
 :root {
+  scrollbar-gutter: stable;
   color-scheme: light;
   --paper: #ede9e1;
   --surface: #f8f5ef;
@@ -24,13 +25,13 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
-  max-width: 100rem;
+  width: 100%;
+  max-width: 78rem;
   margin: auto;
   padding-inline: clamp(1rem, 4vw, 4rem);
 }
 
 header, footer {
-  margin-inline-start: var(--print-inset, 0px);
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
@@ -120,7 +121,6 @@ output:not(:empty) { padding-top: .65rem; }
 @media (max-width: 44rem) {
   main { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-block: 1rem; }
   #paper { max-height: 60dvh; }
-  header, footer { margin-inline-start: 0; }
   header span { order: 1; flex-basis: 100%; }
 }
 
@@ -138,3 +138,7 @@ figcaption { align-items: center; }
 
 .print-surface { background: #f8f7f6; position: relative; max-width: 100%; }
 #detail-marker { position: absolute; pointer-events: none; border: 1px solid white; box-shadow: 0 0 0 1px black; }
+
+@media (min-width: 44.01rem) {
+  .print-surface, #contact-sheet { justify-self: start; }
+}
