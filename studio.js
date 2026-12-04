@@ -150,12 +150,20 @@ document.querySelector('#copy-link').onclick = async () => {
 
 const keepFeedback = document.querySelector('#keep-feedback');
 
-function draw() {
+let development;
+function draw({develop = false} = {}) {
+  development?.cancel();
   keepFeedback.textContent = '';
   for (const update of sliderValues) update();
   shareUrl.hidden = true;
   const s = readSettings();
   renderPreview(paper, s, 600);
+  if (develop && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    development = paper.animate(
+      [{opacity: 0}, {opacity: 0.25, offset: 0.35}, {opacity: 1}],
+      {duration: 540, easing: 'ease-out'}
+    );
+  }
   drawProofs();
   refreshExport();
   document.querySelector('#edition').textContent='Study '+s.seed;
@@ -205,14 +213,14 @@ document.querySelector('#keep-proof').onclick = () => {
 function randomize() {
   version = 2;
   loadSeed(freshSeed());
-  draw();
+  draw({develop: true});
   keepPrint();
 }
 
 document.querySelector('#generate').onclick = () => {
   version = 2;
   settings.elements.seed.value = freshSeed();
-  draw();
+  draw({develop: true});
   keepPrint();
 };
 document.querySelector('#randomize').onclick = randomize;
@@ -335,7 +343,7 @@ function loadFromLocation() {
       control.value=value;
     }
   }
-  draw();
+  draw({develop: true});
   keepPrint();
 }
 document.querySelector('#start-fresh').onclick = () => {

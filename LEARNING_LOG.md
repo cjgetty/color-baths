@@ -133,3 +133,6 @@ I revised the guide opening to explain my reasons in my own voice. I checked tha
 I connected the studio introduction to my photography background and to two works that informed its treatment of paper and moving light. I checked that both references appear before the printing instructions in the local guide.
 
 I moved my artist statement under About Color Baths at the end of the Guide so the first section explains how to make a print. I checked that both the new guide address and the earlier wiki bookmark open the renamed dialog.
+
+### 2026-12-03
+I added a brief fade from the paper base when a print develops. The browser changes the canvas opacity while the finished pixels stay available for export. I checked both generation buttons, reduced motion, and identical canvas data before and after the reveal.
