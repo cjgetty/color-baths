@@ -258,22 +258,26 @@ exportButton.onclick=async()=>{
   finally { exportButton.disabled=false; }
 };
 
-const saved=new URLSearchParams(location.hash.slice(1));
-const validSeed=/^\d{1,10}$/.test(saved.get('seed')) && Number(saved.get('seed'))<=4294967295;
-if (validSeed && saved.get('version') !== '2') version = 1;
-loadSeed(validSeed ? Number(saved.get('seed')) : freshSeed());
-if(validSeed) {
-  if (!saved.has('response')) settings.elements.response.value = 'classic';
-  for(const control of controls) {
-    let value=saved.get(control.id);
-    if (control.id === 'stock') value = ({fiber:'lustre', smooth:'glossy', backed:'silk'})[value] ?? value;
-    if(value===null) continue;
-    if(control.tagName==='SELECT' && ![...control.options].some(option=>option.value===value)) continue;
-    control.value=value;
+function loadFromLocation() {
+  const saved=new URLSearchParams(location.hash.slice(1));
+  const validSeed=/^\d{1,10}$/.test(saved.get('seed')) && Number(saved.get('seed'))<=4294967295;
+  version = validSeed && saved.get('version') !== '2' ? 1 : 2;
+  loadSeed(validSeed ? Number(saved.get('seed')) : freshSeed());
+  if(validSeed) {
+    if (!saved.has('response')) settings.elements.response.value = 'classic';
+    for(const control of controls) {
+      let value=saved.get(control.id);
+      if (control.id === 'stock') value = ({fiber:'lustre', smooth:'glossy', backed:'silk'})[value] ?? value;
+      if(value===null) continue;
+      if(control.tagName==='SELECT' && ![...control.options].some(option=>option.value===value)) continue;
+      control.value=value;
+    }
   }
+  draw();
+  keepPrint();
 }
-draw();
-keepPrint();
+window.addEventListener('hashchange', loadFromLocation);
+loadFromLocation();
 
 const wiki = document.querySelector('#wiki');
 const wikiLink = document.querySelector('#wiki-link');

@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>Recipe navigation test</title>
+<iframe src="../index.html#version=2&seed=19"></iframe>
+<output>Running…</output>
+<script>
+document.querySelector('iframe').onload = async event => {
+  const studio = event.target.contentWindow;
+  const changed = new Promise(resolve => studio.addEventListener('hashchange', resolve, {once:true}));
+  studio.location.hash = 'version=2&seed=17&dose=81';
+  await changed;
+  const doc = studio.document;
+  document.querySelector('output').value =
+    doc.querySelector('#seed').value === '17' && doc.querySelector('#dose').value === '81'
+    && doc.querySelector('#edition').textContent === 'Study 17' ? 'Pass' : 'Fail';
+};
+</script>

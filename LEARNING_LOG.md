@@ -96,3 +96,6 @@ I shared the paper’s left inset between the header and footer so their rules f
 
 ### 2026-12-03
 I added a message directly below Keep proof because a duplicate recipe leaves the thumbnails unchanged. I checked in Edge that an existing print shows a duplicate message, a changed exposure clears it, and keeping the new exposure confirms the addition.
+
+### 2026-12-03
+I checked that following another recipe in the same tab updates the visible study and exposure. The browser regression page exercises that navigation again.
