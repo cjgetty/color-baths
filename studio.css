@@ -126,3 +126,8 @@ output:not(:empty) { padding-top: .65rem; }
 #recent-prints { display: grid; grid-template-columns: repeat(auto-fit,minmax(6rem,1fr)); gap: .5rem; margin-top: .5rem; }
 #recent-prints button { padding: .35rem; font-size: .7rem; overflow-wrap: anywhere; }
 #recent-prints canvas { margin: 0 auto .35rem; }
+
+#copy-link { width: auto; padding: .15rem .5rem; font-size: inherit; }
+figcaption { align-items: center; }
+#settings label:has(input[type="range"]) { grid-template-columns: 1fr auto; }
+#settings input[type="range"] { grid-column: 1 / -1; }

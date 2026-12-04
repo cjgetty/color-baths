@@ -91,7 +91,33 @@ function drawProofs() {
 proofPanel.ontoggle = drawProofs;
 proofAxis.onchange = drawProofs;
 
+const sliderValues = controls.filter(control => control.type === 'range').map(control => {
+  const value = document.createElement('span');
+  control.before(value);
+  const update = () => { value.textContent = control.value; };
+  control.addEventListener('input', update);
+  return update;
+});
+
+const shareUrl = document.querySelector('#share-url');
+document.querySelector('#copy-link').onclick = async () => {
+  const url = new URL(location.href);
+  url.searchParams.delete('wiki');
+  try {
+    await navigator.clipboard.writeText(url.href);
+    statusLine.value = 'Print link copied.';
+  } catch {
+    shareUrl.value = url.href;
+    shareUrl.hidden = false;
+    shareUrl.focus();
+    shareUrl.select();
+    statusLine.value = 'Select and copy the print link.';
+  }
+};
+
 function draw() {
+  for (const update of sliderValues) update();
+  shareUrl.hidden = true;
   const s = readSettings();
   renderPreview(paper, s, 600);
   drawProofs();

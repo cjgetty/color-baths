@@ -84,3 +84,6 @@ I put Surprise me first for open exploration. I checked that New composition cha
 
 ### 2026-12-03
 I can pick the same patch on each proof. I checked that its first row matches the corresponding pixels from a full-width export render.
+
+### 2026-12-03
+I arranged the panels in printing order and added live slider values. I checked the panel order, an exposure readout, and the exact recipe passed to the clipboard action in a browser test.
