@@ -87,3 +87,6 @@ I can pick the same patch on each proof. I checked that its first row matches th
 
 ### 2026-12-03
 I arranged the panels in printing order and added live slider values. I checked the panel order, an exposure readout, and the exact recipe passed to the clipboard action in a browser test.
+
+### 2026-12-03
+I aligned the desktop header to the displayed paper. A resize observer tracks the paper and its column as the available space changes. I checked the header edges in a browser with both print orientations and a narrow layout.
