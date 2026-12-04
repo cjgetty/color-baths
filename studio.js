@@ -51,16 +51,22 @@ const proofView = document.querySelector('#proof-view');
 const detailX = document.querySelector('#detail-x');
 const detailY = document.querySelector('#detail-y');
 
-function renderDetail(canvas, recipe) {
+function detailRegion(recipe) {
   const [width, height] = dimensions(recipe.format, 2400);
   const side = 128;
   const start = (fraction, size) => Math.max(0, Math.min(size - side,
     Math.round(fraction * size / 100 - side / 2)));
+  return {width, height, side, x: start(detailX.valueAsNumber, width),
+    y: start(detailY.valueAsNumber, height)};
+}
+
+function renderDetail(canvas, recipe) {
+  const {width, height, side, x, y} = detailRegion(recipe);
   canvas.width = canvas.height = side;
   const ctx = canvas.getContext('2d');
   const patch = ctx.createImageData(side, side);
   ColorBath.renderer(recipe.seed, recipe, width, height)(patch.data,
-    start(detailY.valueAsNumber, height), side, start(detailX.valueAsNumber, width), side);
+    y, side, x, side);
   ctx.putImageData(patch, 0, 0);
 }
 
@@ -78,6 +84,13 @@ paper.onclick = event => {
 };
 
 function drawProofs() {
+  const marker = document.querySelector('#detail-marker');
+  marker.hidden = !proofPanel.open || proofView.value !== 'detail' || !settings.checkValidity();
+  if (!marker.hidden) {
+    const {width, height, side, x, y} = detailRegion(readSettings());
+    Object.assign(marker.style, {left: 100*x/width+'%', top: 100*y/height+'%',
+      width: 100*side/width+'%', height: 100*side/height+'%'});
+  }
   if (!proofPanel.open || !settings.checkValidity()) return;
   const s = readSettings();
   const axis = proofAxis.value;

@@ -111,3 +111,6 @@ I changed the crop during an export and checked that the old job released the bu
 
 ### 2026-12-03
 I checked that a future version leaves its URL intact and shows a recovery action, while an old link without a version still loads the legacy recipe.
+
+### 2026-12-03
+I checked that the detail outline reaches the same bottom-right corner as the sampled patch and disappears when proofing closes.

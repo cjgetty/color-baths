@@ -135,3 +135,6 @@ figcaption { align-items: center; }
 #settings input[type="range"] { grid-column: 1 / -1; }
 
 #keep-feedback:not(:empty) { display: block; }
+
+.print-surface { position: relative; max-width: 100%; }
+#detail-marker { position: absolute; pointer-events: none; border: 1px solid white; box-shadow: 0 0 0 1px black; }
