@@ -4,14 +4,13 @@ const settings = document.querySelector('#settings');
 const controls = [...settings.elements];
 const paper = document.querySelector('#paper');
 const printColumn = paper.closest('figure');
-const header = document.querySelector('header');
 
-function alignHeader() {
+function updatePrintInset() {
   const inset = paper.getBoundingClientRect().left - printColumn.getBoundingClientRect().left;
-  header.style.setProperty('--print-inset', inset + 'px');
+  document.body.style.setProperty('--print-inset', inset + 'px');
 }
 
-const layoutObserver = new ResizeObserver(alignHeader);
+const layoutObserver = new ResizeObserver(updatePrintInset);
 layoutObserver.observe(paper);
 layoutObserver.observe(printColumn);
 

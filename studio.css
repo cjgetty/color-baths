@@ -30,11 +30,12 @@ body {
 }
 
 header, footer {
+  margin-inline-start: var(--print-inset, 0px);
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
 }
-header { margin-inline-start: var(--print-inset, 0px); gap: .25rem 1.5rem; padding-block: 1.25rem; border-bottom: 1px solid var(--rule); }
+header { gap: .25rem 1.5rem; padding-block: 1.25rem; border-bottom: 1px solid var(--rule); }
 header span, footer, figcaption, output { color: var(--muted); font-size: .78rem; }
 h1, h2 { margin: 0; font: 400 1.4rem/1.25 var(--mono); letter-spacing: -.045em; }
 h1 { font-size: clamp(1.8rem, 4vw, 3rem); }
@@ -119,7 +120,7 @@ output:not(:empty) { padding-top: .65rem; }
 @media (max-width: 44rem) {
   main { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-block: 1rem; }
   #paper { max-height: 60dvh; }
-  header { margin-inline-start: 0; }
+  header, footer { margin-inline-start: 0; }
   header span { order: 1; flex-basis: 100%; }
 }
 
