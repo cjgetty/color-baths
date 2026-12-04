@@ -78,3 +78,6 @@ I can share a public studio link with a saved print recipe in the URL. GitHub Pa
 
 ### 2026-12-03
 I can keep six recipes in the open studio. I checked that returning to a thumbnail restores its recipe and keeping an edited exposure respects the six-print limit.
+
+### 2026-12-03
+I put Surprise me first for open exploration. I checked that New composition changes the seed while keeping the printing controls steady.

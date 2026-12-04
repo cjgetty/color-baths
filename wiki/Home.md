@@ -18,7 +18,7 @@ The paper names come from Fujifilm. The tonal choices above describe our rendere
 
 ## Working the controls
 
-**Generate with my settings** draws a fresh composition using my printing choices. **Randomize all** chooses both. To reprint the same gesture, I leave the seed alone and change one setting.
+**New composition** draws a fresh composition using my printing choices. **Surprise me** chooses both. To reprint the same gesture, I leave the seed alone and change one setting.
 
 | Setting | What it does |
 | --- | --- |
