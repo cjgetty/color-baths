@@ -117,3 +117,6 @@ I checked that the detail outline reaches the same bottom-right corner as the sa
 
 ### 2026-12-03
 I captured a small reference print for each recipe version and checked that a cropped region reproduces every corresponding pixel on the sheet.
+
+### 2026-12-03
+I measured ten five-stock detail comparisons at 38–44 ms each in desktop Edge at a narrow viewport. I checked that ten slider events in one burst now schedule one draw using the final position. Physical phone speed still needs measurement.

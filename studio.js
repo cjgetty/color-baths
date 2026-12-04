@@ -74,7 +74,15 @@ proofView.onchange = () => {
   document.querySelector('#detail-point').hidden = proofView.value !== 'detail';
   drawProofs();
 };
-detailX.oninput = detailY.oninput = drawProofs;
+let pendingProofFrame = 0;
+function scheduleProofs() {
+  if (pendingProofFrame) return;
+  pendingProofFrame = requestAnimationFrame(() => {
+    pendingProofFrame = 0;
+    drawProofs();
+  });
+}
+detailX.oninput = detailY.oninput = scheduleProofs;
 paper.onclick = event => {
   if (!proofPanel.open || proofView.value !== 'detail') return;
   const bounds = paper.getBoundingClientRect();
