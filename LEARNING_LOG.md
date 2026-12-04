@@ -120,3 +120,6 @@ I captured a small reference print for each recipe version and checked that a cr
 
 ### 2026-12-03
 I measured ten five-stock detail comparisons at 38–44 ms each in desktop Edge at a narrow viewport. I checked that ten slider events in one burst now schedule one draw using the final position. Physical phone speed still needs measurement.
+
+### 2026-12-03
+I checked that the studio guide opens and covers keeping, inspecting, and sharing a proof. The repository guide now links to that same text.
