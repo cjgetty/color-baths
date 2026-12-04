@@ -129,3 +129,5 @@ I separated the reason for building Color Baths from the steps for using it. I c
 I gave cameraless color and learning JavaScript equal weight in the opening, and verified the revised paragraph in the local guide.
 
 I revised the guide opening to explain my reasons in my own voice. I checked that the edit was confined to the introduction in the studio page.
+
+I connected the studio introduction to my photography background and to two works that informed its treatment of paper and moving light. I checked that both references appear before the printing instructions in the local guide.
