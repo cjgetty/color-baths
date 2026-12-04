@@ -206,13 +206,25 @@ const panel = document.querySelector('#export-panel');
 const download = document.querySelector('#download');
 let revision = 0;
 
-function frame(sheet, canvas, width, height, framed) {
+function frame(sheet, canvas, width, height, framed, fullSheet) {
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext('2d');
   const pad = framed ? Math.ceil(Math.min(width,height)*0.022) : 0;
   const inset = Math.ceil(Math.min(sheet.width,sheet.height)*0.022)+1;
-  ctx.drawImage(sheet,0,0,1,1,0,0,width,height);
+  if (fullSheet && framed) {
+    ctx.drawImage(sheet, 0, 0, width, height);
+    return;
+  }
+  if (framed) {
+    // Tile an unexposed corner at the source pixel scale to retain the paper grain.
+    const tile = document.createElement('canvas');
+    tile.width = tile.height = inset - 1;
+    tile.getContext('2d').drawImage(sheet, 0, 0, tile.width, tile.height,
+      0, 0, tile.width, tile.height);
+    ctx.fillStyle = ctx.createPattern(tile, 'repeat');
+    ctx.fillRect(0, 0, width, height);
+  }
   const dw = width-2*pad, dh = height-2*pad;
   const scale = Math.min((sheet.width-2*inset)/dw,(sheet.height-2*inset)/dh);
   const sw = dw*scale, sh = dh*scale;
@@ -239,7 +251,7 @@ function refreshExport() {
   if (!panel.open) return;
   const [w,h] = exportDimensions();
   const factor = 250/Math.max(w,h);
-  frame(paper,document.querySelector('#crop-preview'),Math.round(w*factor),Math.round(h*factor),border.checked);
+  frame(paper,document.querySelector('#crop-preview'),Math.round(w*factor),Math.round(h*factor),border.checked,size.value === 'print');
 }
 size.onchange = border.onchange = refreshExport;
 panel.ontoggle = refreshExport;
@@ -263,7 +275,7 @@ exportButton.onclick=async()=>{
     }
     const output = document.createElement('canvas');
     if (request !== revision) {statusLine.value=''; return;}
-    if (size.value === 'print' && border.checked) {output.width=w;output.height=h;output.getContext('2d').drawImage(canvas,0,0);} else frame(canvas,output,width,height,border.checked);
+    frame(canvas, output, width, height, border.checked, size.value === 'print');
     const blob=await new Promise(resolve=>output.toBlob(resolve,'image/png'));
     if (request !== revision) {statusLine.value=''; return;}
     if (download.href) URL.revokeObjectURL(download.href);

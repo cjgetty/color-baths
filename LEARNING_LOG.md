@@ -102,3 +102,6 @@ I checked that following another recipe in the same tab updates the visible stud
 
 ### 2026-12-03
 I kept two exposures of one composition and checked that the changed exposure appears on its thumbnail and produces a different export name.
+
+### 2026-12-03
+I used an unexposed corner as a paper sample for wallpaper borders. I checked that the margin varies across the row and a framed sheet preserves the original canvas pixels.
