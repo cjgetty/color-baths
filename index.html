@@ -19,34 +19,36 @@
 <label>Proof view<select id="proof-view"><option value="sheet">Whole sheet</option><option value="detail">Full-resolution detail</option></select></label><div id="detail-point" hidden><p>Click the print or adjust the detail position.</p><label>Horizontal position<input id="detail-x" type="range" min="0" max="100" value="50"></label><label>Vertical position<input id="detail-y" type="range" min="0" max="100" value="50"></label></div><div id="proofs"></div></details>
 <details id="export-panel"><summary>Export settings</summary><label>Size<select id="export-size"><optgroup label="Print"><option value="print">Full sheet · 8 × 10 in at 300 ppi</option></optgroup><optgroup label="Phone"><option value="1206x2622">iPhone 18 Pro · 1206 × 2622</option><option value="1398x2034">iPhone Duo · Outer · 1398 × 2034</option><option value="2670x1878">iPhone Duo · Inner, unfolded · 2670 × 1878</option><option value="1080x2424">Pixel 10 · 1080 × 2424</option><option value="1280x2856">Pixel 10 Pro · 1280 × 2856</option><option value="1344x2992">Pixel 10 Pro XL · 1344 × 2992</option></optgroup><optgroup label="Desktop"><option value="1920x1080">Full HD · 1920 × 1080</option><option value="2560x1440">Quad HD · 2560 × 1440</option><option value="3440x1440">Ultrawide · 3440 × 1440</option><option value="3840x2160">4K UHD · 3840 × 2160</option></optgroup></select></label><label class="border-choice"><input id="export-border" type="checkbox" checked> Include paper border</label><canvas id="crop-preview" aria-label="Export crop preview"></canvas><button id="export">Prepare PNG</button><output id="export-status" role="status"></output><a id="download" hidden>Download PNG</a></details>
 <output id="status" role="status"></output></aside></main><footer>Created with love by <a href="https://github.com/cjgetty">Cameron Getty</a>.</footer><dialog id="wiki" aria-label="Color Baths studio guide"><form method="dialog"><button>Back to studio</button></form><article><h1 id="color-baths-studio-guide">Color Baths studio guide</h1>
-<p>When I find a print I want to revisit later, I use <strong>Copy print link</strong> and save the link. Then I open <strong>Compare proofs → Paper stock</strong> and look at the same dark overlap and the same patch of bare margin in every thumbnail. That gives me two places to look while everything else stays steady.</p>
-<p>The <strong>Contact sheet</strong> holds six prints during this visit. Generated compositions appear automatically. After adjusting a print, I select <strong>Keep proof</strong> to keep that variation. Selecting a thumbnail restores its recipe. Refreshing starts a fresh sheet.</p>
-<p>Under <strong>Compare proofs</strong>, I choose <strong>Full-resolution detail</strong> and click a spot on the print or use the position sliders. The outline shows the exact patch sampled across every proof. Selecting a proof applies that treatment to the print.</p>
+<p>Cameron Getty created Color Baths to learn JavaScript through a process he knew from photography. A test print makes it possible to change one exposure decision and compare the results. Here, color comes from overlapping passes of simulated light. A saved recipe lets you return to the same composition and see what a change in exposure or paper does to it.</p>
+<h2>Make a first print</h2>
+<p>Select <strong>Surprise me</strong> to generate a print. To try another arrangement with the same palette and paper, select <strong>New composition</strong>. Open <strong>Compare proofs → Paper stock</strong> and compare the same dark overlap and bare margin across the thumbnails.</p>
+<p>Open the <strong>Contact sheet</strong> to revisit up to six prints from this session. New compositions appear automatically. After adjusting a print, select <strong>Keep proof</strong> to add the variation. Select a thumbnail to restore it. Before refreshing, use <strong>Copy print link</strong> and save the URL for each proof you want to keep.</p>
+<p>Under <strong>Compare proofs</strong>, choose <strong>Full-resolution detail</strong> and click a spot on the print or use the position sliders. The outline shows the exact patch sampled across every proof. Selecting a proof applies that treatment to the print.</p>
 <h2 id="choosing-paper">Choosing paper</h2>
-<p>These are digital studies of photographic papers. A PNG can suggest a finish through tone and texture. How glossy the finished object looks also depends on the sheet I actually print on.</p>
+<p>These are digital studies of photographic papers. A PNG can suggest a finish through tone and texture. The paper you print on determines the physical finish.</p>
 <table>
 <thead>
 <tr>
 <th>Paper base</th>
-<th>What I look for in Color Baths</th>
+<th>What to look for in the print</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Fujicolor DPII Glossy</td>
-<td>Deep shadows and a comparatively smooth surface. I look inside the darkest overlap for detail.</td>
+<td>Deep shadows and a comparatively smooth surface. Look inside the darkest overlap for detail.</td>
 </tr>
 <tr>
 <td>Fujicolor DPII Lustre</td>
-<td>Fine, irregular texture. I compare an even wash against the same area on Glossy.</td>
+<td>Fine, irregular texture. Compare an even wash against the same area on Glossy.</td>
 </tr>
 <tr>
 <td>Fujicolor DPII Silk</td>
-<td>A small repeating weave. I look at the full-size export to see its pattern.</td>
+<td>A small repeating weave. Inspect the full-size export to see its pattern.</td>
 </tr>
 <tr>
 <td>Fujicolor Maxima</td>
-<td>Strong density and a deep black point. Dense overlaps give me the clearest comparison.</td>
+<td>Strong density and a deep black point. Compare detail in the densest overlap.</td>
 </tr>
 <tr>
 <td>Fujicolor Velvet</td>
@@ -54,9 +56,9 @@
 </tr>
 </tbody>
 </table>
-<p>The paper names come from Fujifilm. The tonal choices above describe our renderer. <a href="https://www.originalphotopaper.com/wp-content/uploads/2025/02/PIB-DPII.pdf">Fujifilm Type DPII finishes</a> · <a href="https://www.fujifilm.com/us/en/business/photofinishing/paper-lab-products">Fujifilm professional paper range</a></p>
+<p>The paper names come from Fujifilm. The tonal choices above describe the studio’s simulation. <a href="https://www.originalphotopaper.com/wp-content/uploads/2025/02/PIB-DPII.pdf">Fujifilm Type DPII finishes</a> · <a href="https://www.fujifilm.com/us/en/business/photofinishing/paper-lab-products">Fujifilm professional paper range</a></p>
 <h2 id="working-the-controls">Working the controls</h2>
-<p><strong>New composition</strong> draws a fresh composition using my printing choices. <strong>Surprise me</strong> chooses both. To reprint the same gesture, I leave the seed alone and change one setting.</p>
+<p><strong>New composition</strong> draws a fresh composition using the current print settings. <strong>Surprise me</strong> chooses a new composition and print settings. To compare treatments of the same gesture, keep the seed fixed and change one setting at a time.</p>
 <table>
 <thead>
 <tr>
@@ -67,7 +69,7 @@
 <tbody>
 <tr>
 <td>Composition seed (0–4294967295)</td>
-<td>Starts a repeatable sequence. Typing a seed keeps my printing settings. Bookmarking the full URL saves both.</td>
+<td>Starts a repeatable sequence. Enter a seed to reuse a composition with the current settings. Save the full print link to preserve both.</td>
 </tr>
 <tr>
 <td>Paper format</td>
@@ -83,7 +85,7 @@
 </tr>
 <tr>
 <td>Paper response</td>
-<td>Classic uses a common response curve. Layered lets each dye gain density at a different rate. A warm overlap can change hue as I increase exposure.</td>
+<td>Classic uses a common response curve. Layered lets each dye gain density at a different rate. A warm overlap can change hue as exposure increases.</td>
 </tr>
 <tr>
 <td>Exposure (40–160)</td>
@@ -112,7 +114,7 @@
 </tbody>
 </table>
 <p><strong>Compare proofs</strong> holds the composition steady. Light travel compares 0, 35, and 85. Paper stock compares all five surfaces. Exposure series compares 50, 100, and 150. Selecting a thumbnail applies that setting to the main print.</p>
-<p><strong>Full-sheet PNG</strong> renders the current sheet at 2400 × 3000 pixels, or the landscape equivalent. At 8 × 10 inches that gives me 300 pixels per inch.</p>
+<p><strong>Full-sheet PNG</strong> renders the current sheet at 2400 × 3000 pixels, or the landscape equivalent. At 8 × 10 inches the image resolution is 300 pixels per inch.</p>
 <h2 id="how-a-print-develops">How a print develops</h2>
 <ol>
 <li><strong>Draw the recipe.</strong> The seed starts a repeatable sequence of numbers. Those numbers choose each gesture’s position, direction, width, length, and strength. Some seeds leave a single gesture on the page.</li>
@@ -122,6 +124,6 @@
 <li><strong>Develop the sheet.</strong> Exposure scales the dose, filtration adjusts color balance, and paper response controls how the dyes gain density. The stock turns these densities into visible red, green, and blue values. The unexposed margin shows the paper base.</li>
 <li><strong>Resolve the surface.</strong> Seeded variation supplies fine grain and texture. Proofs, preview, and export sample the same composition in paper coordinates. The larger export resolves finer detail.</li>
 </ol>
-<p><strong>One experiment I can repeat.</strong> Bookmark a print. Select Still and raise Diffusion. Watch how both sides of a band soften. Reopen the bookmark and select Long travel. Look for a directional tail. These two prints let me distinguish a soft edge from a moving exposure.</p>
+<p><strong>Try comparing diffusion and travel.</strong> Under <strong>Compare proofs → Light travel</strong>, select <strong>Still</strong> and keep that proof. Raise <strong>Diffusion</strong> and watch both edges of a band soften. Restore the kept proof, then select <strong>Long travel</strong>. Look for the tail extending in the direction of motion.</p>
 <p>The recipe and exposure math live in <a href="./print.js">print.js</a>. The controls, proof strips, bookmarks, and export live in <a href="./studio.js">studio.js</a>.</p>
-<p>In Export settings I choose a print, phone display, or desktop size, then choose whether to include the paper border. The preview shows the centered crop. Prepare PNG creates the file; Download PNG saves it when I choose.</p></article></dialog></body></html>
+<p>Open <strong>Export settings</strong>, choose a print, phone, or desktop size, and set the paper border. Check the centered crop in the preview. Select <strong>Prepare PNG</strong>, then <strong>Download PNG</strong> when the file is ready.</p></article></dialog></body></html>

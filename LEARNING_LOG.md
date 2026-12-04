@@ -123,3 +123,6 @@ I measured ten five-stock detail comparisons at 38–44 ms each in desktop Edge 
 
 ### 2026-12-03
 I checked that the studio guide opens and covers keeping, inspecting, and sharing a proof. The repository guide now links to that same text.
+
+### 2026-12-03
+I separated the reason for building Color Baths from the steps for using it. I checked that the local guide opens with the project context and that its instructions address the visitor directly.
