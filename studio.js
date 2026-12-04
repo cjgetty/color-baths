@@ -204,6 +204,7 @@ const size = document.querySelector('#export-size');
 const border = document.querySelector('#export-border');
 const panel = document.querySelector('#export-panel');
 const download = document.querySelector('#download');
+const exportStatus = document.querySelector('#export-status');
 let revision = 0;
 
 function frame(sheet, canvas, width, height, framed, fullSheet) {
@@ -245,6 +246,7 @@ function exportDimensions() {
 
 function refreshExport() {
   revision++;
+  exportStatus.value = '';
   if (download.href) URL.revokeObjectURL(download.href);
   download.removeAttribute('href');
   download.hidden = true;
@@ -262,28 +264,29 @@ exportButton.onclick=async()=>{
   const request = revision;
   const [width,height] = exportDimensions();
   exportButton.disabled=true;
-  statusLine.value='Rendering print…';
+  exportStatus.value='Rendering print…';
   try {
     const [w,h]=dimensions(s.format,2400);
     const canvas=document.createElement('canvas'); canvas.width=w; canvas.height=h;
     const ctx=canvas.getContext('2d'), render=ColorBath.renderer(s.seed,s,w,h);
     for(let y=0;y<h;y+=40) {
+      if (request !== revision) return;
       const rows=Math.min(40,h-y), strip=ctx.createImageData(w,rows);
       render(strip.data,y,rows);
       ctx.putImageData(strip,0,y);
       await new Promise(resolve=>setTimeout(resolve,0));
     }
     const output = document.createElement('canvas');
-    if (request !== revision) {statusLine.value=''; return;}
+    if (request !== revision) return;
     frame(canvas, output, width, height, border.checked, size.value === 'print');
     const blob=await new Promise(resolve=>output.toBlob(resolve,'image/png'));
-    if (request !== revision) {statusLine.value=''; return;}
+    if (request !== revision) return;
     if (download.href) URL.revokeObjectURL(download.href);
     download.href=URL.createObjectURL(blob);
     download.download=exportFilename(s, width, height, border.checked);
     download.hidden=false;
-    statusLine.value='PNG ready · '+width+' × '+height+' px';
-  } catch { statusLine.value='Export failed. Try again.'; }
+    exportStatus.value='PNG ready · '+width+' × '+height+' px';
+  } catch { exportStatus.value='Export failed. Try again.'; }
   finally { exportButton.disabled=false; }
 };
 

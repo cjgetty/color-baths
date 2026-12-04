@@ -105,3 +105,6 @@ I kept two exposures of one composition and checked that the changed exposure ap
 
 ### 2026-12-03
 I used an unexposed corner as a paper sample for wallpaper borders. I checked that the margin varies across the row and a framed sheet preserves the original canvas pixels.
+
+### 2026-12-03
+I changed the crop during an export and checked that the old job released the button and left no ready message or download.
