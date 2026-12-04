@@ -93,9 +93,9 @@ const ColorBath = (() => {
     const blueResponse = Math.exp(-settings.yellow / 85);
     const shortest = Math.min(width,height);
     const border = shortest * 0.022;
-    return (pixels, row, rows) => {
+    return (pixels, row, rows, column = 0, columns = width) => {
       for (let y = row; y < row+rows; y++) {
-        for (let x = 0; x < width; x++) {
+        for (let x = column; x < column + columns; x++) {
           const px = (x+0.5-width/2)/shortest, py = (y+0.5-height/2)/shortest;
           let cyan=0, magenta=0, yellow=0;
           if (x>=border && y>=border && x<width-border && y<height-border) {
@@ -108,7 +108,7 @@ const ColorBath = (() => {
           const paperX=Math.floor(x*2400/shortest), paperY=Math.floor(y*2400/shortest);
           const tooth=noise(Math.floor(paperX/8),Math.floor(paperY/4),seed);
           const grain=(noise(paperX,paperY,seed)*8 + tooth*(lustre?5:2))*settings.grain/65;
-          const i=4*((y-row)*width+x);
+          const i=4*((y-row)*columns+x-column);
           cyan *= strength;
           magenta = magenta * strength * greenResponse;
           yellow = yellow * strength * blueResponse;

@@ -81,3 +81,6 @@ I can keep six recipes in the open studio. I checked that returning to a thumbna
 
 ### 2026-12-03
 I put Surprise me first for open exploration. I checked that New composition changes the seed while keeping the printing controls steady.
+
+### 2026-12-03
+I can pick the same patch on each proof. I checked that its first row matches the corresponding pixels from a full-width export render.

@@ -36,6 +36,36 @@ const proofPanel = document.querySelector('#proof-panel');
 const proofAxis = document.querySelector('#proof-axis');
 const proofChoices = {dose: [[50,'Low · 50'],[100,'Medium · 100'],[150,'High · 150']], stock: [['glossy','DPII Glossy'],['lustre','DPII Lustre'],['silk','DPII Silk'],['maxima','Maxima'],['velvet','Velvet']], travel: [[0,'Still'],[35,'Short travel'],[85,'Long travel']]};
 
+const proofView = document.querySelector('#proof-view');
+const detailX = document.querySelector('#detail-x');
+const detailY = document.querySelector('#detail-y');
+
+function renderDetail(canvas, recipe) {
+  const [width, height] = dimensions(recipe.format, 2400);
+  const side = 128;
+  const start = (fraction, size) => Math.max(0, Math.min(size - side,
+    Math.round(fraction * size / 100 - side / 2)));
+  canvas.width = canvas.height = side;
+  const ctx = canvas.getContext('2d');
+  const patch = ctx.createImageData(side, side);
+  ColorBath.renderer(recipe.seed, recipe, width, height)(patch.data,
+    start(detailY.valueAsNumber, height), side, start(detailX.valueAsNumber, width), side);
+  ctx.putImageData(patch, 0, 0);
+}
+
+proofView.onchange = () => {
+  document.querySelector('#detail-point').hidden = proofView.value !== 'detail';
+  drawProofs();
+};
+detailX.oninput = detailY.oninput = drawProofs;
+paper.onclick = event => {
+  if (!proofPanel.open || proofView.value !== 'detail') return;
+  const bounds = paper.getBoundingClientRect();
+  detailX.value = 100 * (event.clientX - bounds.left) / bounds.width;
+  detailY.value = 100 * (event.clientY - bounds.top) / bounds.height;
+  drawProofs();
+};
+
 function drawProofs() {
   if (!proofPanel.open || !settings.checkValidity()) return;
   const s = readSettings();
@@ -45,7 +75,9 @@ function drawProofs() {
   for (const [value, label] of proofChoices[axis]) {
     const button = document.createElement('button');
     const canvas = document.createElement('canvas');
-    renderPreview(canvas, {...s, [axis]:value}, 100);
+    const proof = {...s, [axis]:value};
+    if (proofView.value === 'detail') renderDetail(canvas, proof);
+    else renderPreview(canvas, proof, 100);
     button.append(canvas, label);
     button.setAttribute('aria-pressed', String(value === s[axis]));
     button.onclick = () => {
